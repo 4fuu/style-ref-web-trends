@@ -25,7 +25,7 @@ This repository is a reference implementation, not a general-purpose library. Ea
 - The nav is a white pill with a pixel mark on the left and a black pill plus circular arrow button on the right.
 
 **Sebg — scroll follow**
-- The mascot is a simple Three.js model (spheres, capsules and cylinders) rendered at 220 × 250 px, then passed through a fullscreen Bayer 4 × 4 dither shader that maps luminance to two tones: ink (#0b1020) and paper (#f4f0e6). The canvas uses `image-rendering: pixelated`.
+- The mascot is a simple Three.js model (spheres, capsules and cylinders) rendered at 260 × 300 px, then passed through a fullscreen Bayer 4 × 4 dither shader that maps luminance to two tones: ink (#10142b) and paper (#f5f1e8). The canvas uses `image-rendering: pixelated`.
 - It waves in the hero, then becomes a fixed guide that slides between left and right, switches to a pointing pose, mirrors on the right, and changes speech bubbles as the about and project sections scroll past.
 - Type is Funnel Display for headings and Space Grotesk for body, on saturated blue (#2660e6) and light paper-grey sections with rounded top corners.
 - Project sections carry CSS-built browser and phone mockups rather than screenshots.

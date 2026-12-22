@@ -200,40 +200,51 @@
 
   function buildClouds() {
     const blocks = [];
-    const cell = Math.max(11, Math.round(W / 96));
+    const cell = Math.max(12, Math.round(W / 84));
     const m = Math.min(W, H);
-    // puff centres around the edges: [x, y, radius] in viewport fractions / min-dimension fraction
+    // big soft masses around the edges: [x, y, radius] in viewport / min-dimension fractions
     const puffs = [
-      [0.03, 0.00, 0.26], [0.17, 0.05, 0.19], [0.31, -0.02, 0.14],
-      [0.97, 0.01, 0.26], [0.83, 0.06, 0.19], [0.68, -0.01, 0.13],
-      [-0.01, 0.36, 0.13], [-0.01, 0.58, 0.11], [1.01, 0.40, 0.14], [1.01, 0.63, 0.11],
-      [0.02, 0.99, 0.30], [0.17, 0.95, 0.21], [0.31, 1.01, 0.16],
-      [0.98, 0.99, 0.30], [0.83, 0.96, 0.21], [0.67, 1.01, 0.15],
-      [0.50, 1.02, 0.14],
+      [0.02, -0.02, 0.34], [0.20, 0.04, 0.25], [0.40, -0.02, 0.16],
+      [0.98, -0.02, 0.34], [0.80, 0.05, 0.25], [0.60, -0.02, 0.15],
+      [-0.02, 0.40, 0.16], [-0.02, 0.62, 0.13], [1.02, 0.42, 0.17], [1.02, 0.64, 0.13],
+      [0.02, 1.02, 0.36], [0.20, 0.98, 0.27], [0.40, 1.02, 0.20],
+      [0.98, 1.02, 0.36], [0.80, 0.98, 0.27], [0.60, 1.02, 0.18],
+      [0.50, 1.03, 0.18],
     ];
     const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
     for (let iy = 0; iy < rows; iy++) {
       for (let ix = 0; ix < cols; ix++) {
         const cx = ix * cell + cell / 2, cy = iy * cell + cell / 2;
         // keep the centre clearing around the headline
-        const dxC = (cx - W * 0.5) / (W * 0.31), dyC = (cy - H * 0.40) / (H * 0.29);
+        const dxC = (cx - W * 0.5) / (W * 0.34), dyC = (cy - H * 0.40) / (H * 0.31);
         if (dxC * dxC + dyC * dyC < 1) continue;
         let v = 0;
         for (const [px, py, pr] of puffs) {
           const dx = (cx - px * W) / (pr * m), dy = (cy - py * H) / (pr * m);
-          v += Math.exp(-(dx * dx + dy * dy) * 2.4);
+          v += Math.exp(-(dx * dx + dy * dy) * 2.0);
         }
         const n = rnd(ix * 1.31 + iy * 7.77);
-        const val = v + n * 0.38 - 0.16;
-        if (val < 0.42) continue;
+        // a few single-block satellites near the clouds, like pixel spray
+        if (v < 0.42) {
+          if (v > 0.24 && n > 0.84) {
+            blocks.push({
+              hx: ix * cell, hy: iy * cell, s: cell * 0.9,
+              color: n > 0.92 ? PALETTE[2] : PALETTE[3], dither: false,
+              phase: n * 6.28,
+            });
+          }
+          continue;
+        }
+        // notched blocky edge instead of noisy confetti
+        if (v < 0.62 && rnd(ix * 4.3 + iy * 2.1) > 0.76) continue;
         let color;
-        if (val > 1.18) color = PALETTE[0];
-        else if (val > 0.95) color = PALETTE[1];
-        else if (val > 0.78) color = PALETTE[2];
-        else if (val > 0.62) color = PALETTE[3];
-        else if (val > 0.52) color = PALETTE[4];
+        if (v > 1.35) color = PALETTE[0];
+        else if (v > 1.05) color = PALETTE[1];
+        else if (v > 0.85) color = PALETTE[2];
+        else if (v > 0.68) color = PALETTE[3];
+        else if (v > 0.55) color = PALETTE[4];
         else color = PALETTE[5];
-        const dither = val < 0.60 || (val < 0.80 && n > 0.72);
+        const dither = (v > 0.50 && v < 0.66 && n > 0.5) || (v > 0.80 && v < 0.95 && n > 0.82);
         blocks.push({
           hx: ix * cell, hy: iy * cell, s: cell * 0.94, color, dither,
           phase: rnd(ix * 3.7 + iy * 1.9) * 6.28,
@@ -244,26 +255,32 @@
   }
 
   function buildCompact() {
-    const cell = Math.max(11, Math.round(Math.min(W, H) / 66));
-    const cols = Math.round((W * 0.16) / cell);
-    const rows = Math.round((H * 0.26) / cell);
+    const cell = Math.max(11, Math.round(Math.min(W, H) / 62));
+    const cols = Math.round((W * 0.15) / cell);
+    const rows = Math.round((H * 0.25) / cell);
     const w = cols * cell, h = rows * cell;
     const x0 = (W - w) / 2, y0 = H * 0.35 - h / 2;
     compactRect = { x: x0, y: y0, w, h, cell };
     const cells = [];
+    const tones = ['#d9effe', '#b4e1fc', '#7fcdf9', '#3fb0f4', '#0fa5f8', '#3fb0f4', '#7fcdf9'];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const nx = c / cols, ny = r / rows;
-        const f = Math.sin(nx * 5.2 + ny * 2.1) * 0.5 + Math.sin(nx * 2.3 - ny * 5.6 + 1.4) * 0.5;
-        const n = rnd(c * 2.17 + r * 9.13);
-        const v = f * 0.5 + n * 0.7;
+        // a miniature pixel cloud inside the block
+        const f = 0.6 * Math.sin(nx * 4.8 + ny * 1.9)
+                + 0.45 * Math.cos(nx * 2.2 - ny * 5.4 + 1.2)
+                + (rnd(c * 2.17 + r * 9.13) - 0.5) * 0.8;
         let color;
-        if (v > 0.62) color = BLUES[1];
-        else if (v > 0.30) color = BLUES[0];
-        else if (v > 0.05) color = BLUES[2];
-        else if (v > -0.2) color = BLUES[3];
-        else color = BLUES[4];
-        cells.push({ c, r, color, dither: n > 0.78 });
+        if (f > 0.78) color = tones[0];
+        else if (f > 0.48) color = tones[1];
+        else if (f > 0.20) color = tones[2];
+        else if (f > -0.10) color = tones[3];
+        else if (f > -0.40) color = tones[4];
+        else if (f > -0.68) color = tones[5];
+        else color = tones[6];
+        const n = rnd(c * 3.7 + r * 5.9);
+        const dither = n > 0.84;
+        cells.push({ c, r, color, dither });
       }
     }
     return { cells, cell, cols, rows };
@@ -345,6 +362,21 @@
         const y = lerp(ty, sy, c);
         const s = lerp(cellC, slotCell, c) * (0.94 + 0.06 * appear) * (0.7 + 0.3 * appear);
         drawBlock(x - s / 2, y - s / 2, s, cell.color, cell.dither, appear);
+      }
+      // a few stray pixels orbiting the compact block
+      const satA = smooth(0.4, 0.62, p) * (1 - smooth(0.84, 0.98, p));
+      if (satA > 0.01) {
+        const bx = compactRect.x + compactRect.w / 2;
+        const by = compactRect.y + compactRect.h / 2;
+        const sats = [
+          [-0.72, -0.36, '#7fcdf9', 0.62], [0.74, -0.42, '#3fb0f4', 0.5],
+          [-0.82, 0.34, '#b4e1fc', 0.45], [0.80, 0.30, '#7fcdf9', 0.55],
+          [0.08, -0.66, '#3fb0f4', 0.42], [-0.30, 0.66, '#b4e1fc', 0.4],
+        ];
+        for (const [sx, sy, col, sz] of sats) {
+          const s = cellC * sz;
+          drawBlock(bx + sx * compactRect.w - s / 2, by + sy * compactRect.h - s / 2, s, col, false, satA);
+        }
       }
     }
   }

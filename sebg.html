@@ -113,25 +113,48 @@
     position: absolute; inset: 0;
     background: radial-gradient(60% 90% at 62% 50%, #4a5566 0%, #1b222d 55%, #0c1118 100%);
   }
+  .watch-strap {
+    position: absolute; left: 56%; top: -4%; width: 9.5%; height: 108%; transform: translateX(-50%);
+    background: linear-gradient(90deg, #101725, #2d3a52 48%, #101725);
+    border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  }
   .watch-face {
-    position: absolute; left: 56%; top: 46%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%);
-    border-radius: 50%; border: 2px solid #c9a45c;
+    position: absolute; left: 56%; top: 47%; width: 29%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; border: 2px solid #c9a45c; z-index: 2;
     background: radial-gradient(circle at 36% 30%, #48566f 0%, #121a2b 60%, #070b15 100%);
     box-shadow: inset 0 0 0 8px #10192f, 0 26px 36px -16px rgba(0,0,0,.8);
   }
-  .watch-face::before, .watch-face::after { content: ''; position: absolute; left: 50%; top: 50%; background: #ecdcb8; transform-origin: bottom center; }
+  .watch-ticks {
+    position: absolute; inset: 7%; border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, #eadcbc 0deg 1.1deg, transparent 1.1deg 30deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 66%, #000 67% 71%, transparent 72%);
+    mask: radial-gradient(circle, transparent 0 66%, #000 67% 71%, transparent 72%);
+    opacity: .8;
+  }
+  .watch-face::before, .watch-face::after { content: ''; position: absolute; left: 50%; top: 50%; background: #ecdcb8; transform-origin: bottom center; z-index: 2; }
   .watch-face::before { width: 2px; height: 30%; transform: translate(-50%,-100%) rotate(40deg); }
   .watch-face::after { width: 2px; height: 21%; transform: translate(-50%,-100%) rotate(-68deg); opacity: .7; }
+  .p1 .watch-brand {
+    position: absolute; left: 5%; top: 7%; color: rgba(255,255,255,.86); font-family: 'Funnel Display', sans-serif;
+    font-size: clamp(8px, .82vw, 12px); letter-spacing: .14em;
+  }
   .p1 .watch-caption {
     position: absolute; right: 6%; bottom: 8%; color: #fff; font-family: 'Funnel Display', sans-serif;
     font-size: clamp(10px, 1.05vw, 15px); letter-spacing: .08em;
   }
-  .p1 .phone .screen { background: linear-gradient(180deg, #e9ebee, #cfd4da); }
-  .p1 .phone .screen::before {
-    content: ''; position: absolute; left: 50%; top: 42%; width: 62%; aspect-ratio: 1; transform: translate(-50%,-50%);
+  .p1 .phone .screen { background: linear-gradient(180deg, #f0f1f3, #d5d9df); }
+  .p1 .phone .ptime {
+    position: absolute; left: 0; right: 0; top: 7%; text-align: center; color: #1b2434;
+    font-family: 'Funnel Display', sans-serif; font-weight: 500; font-size: clamp(9px, 1vw, 14px);
+  }
+  .p1 .pface {
+    position: absolute; left: 50%; top: 42%; width: 58%; aspect-ratio: 1; transform: translate(-50%,-50%);
     border-radius: 50%; border: 1.5px solid #b79a58;
     background: radial-gradient(circle at 36% 30%, #48566f, #0d1424 65%);
+    box-shadow: inset 0 0 0 4px #10192f;
   }
+  .p1 .pline { position: absolute; left: 16%; right: 16%; bottom: 16%; height: 5px; border-radius: 3px; background: #aeb6c1; }
+  .p1 .pline.short { bottom: 9%; left: 28%; right: 28%; background: #c4cad2; }
 
   /* p2 mock: respawwwn */
   .p2 .browser-body { background: #2b1360; }
@@ -141,15 +164,23 @@
   .resp-cards { display: flex; gap: 4%; flex: 1; }
   .resp-card { flex: 1; border-radius: 8px; background: linear-gradient(160deg, #5b3fa8, #24104f); position: relative; overflow: hidden; }
   .resp-card::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 14%; height: 42%; border-radius: 6px; background: radial-gradient(60% 80% at 50% 50%, #c9b2ff, #6a4bb8 70%, transparent); opacity: .7; }
+  .resp-card span {
+    position: absolute; left: 8%; bottom: 7%; z-index: 2; color: #fff; font-family: 'Funnel Display', sans-serif;
+    font-weight: 500; font-size: clamp(7px, .74vw, 11px); line-height: 1.25; letter-spacing: .04em;
+  }
   .resp-card.small { flex: .55; background: linear-gradient(160deg, #7a5cc4, #35206a); }
   .p2 .phone .screen { background: linear-gradient(180deg, #3d1c86, #1b0a45); }
+  .p2 .phone .ptime {
+    position: absolute; left: 10%; right: 10%; top: 8%; color: #fff; font-family: 'Funnel Display', sans-serif;
+    font-weight: 600; font-size: clamp(6px, .62vw, 9px); letter-spacing: .06em;
+  }
   .p2 .phone .screen::before {
-    content: ''; position: absolute; left: 10%; right: 10%; top: 14%; height: 30%; border-radius: 8px;
+    content: ''; position: absolute; left: 10%; right: 10%; top: 19%; height: 27%; border-radius: 8px;
     background: radial-gradient(70% 90% at 50% 50%, #c9b2ff, #5b3fa8 70%, transparent);
   }
   .p2 .phone .screen::after {
-    content: ''; position: absolute; left: 10%; right: 10%; top: 52%; height: 6px; border-radius: 4px;
-    background: #d9ccff; box-shadow: 0 14px 0 #8f76d6, 0 28px 0 #6a4bb8;
+    content: ''; position: absolute; left: 10%; right: 10%; top: 55%; height: 6px; border-radius: 4px;
+    background: #d9ccff; box-shadow: 0 14px 0 #8f76d6, 0 28px 0 #6a4bb8, 0 42px 0 #4b3190;
   }
 
   /* ---------- guide character ---------- */
@@ -234,11 +265,13 @@
         <div class="browser-bar"><b></b><b></b><b></b><span>jaeger-lecoultre.com</span></div>
         <div class="browser-body">
           <div class="watch-hero"></div>
-          <div class="watch-face"></div>
+          <div class="watch-strap"></div>
+          <div class="watch-face"><div class="watch-ticks"></div></div>
+          <div class="watch-brand">JAEGER-LECOULTRE</div>
           <div class="watch-caption">MASTER CONTROL CHRONOMETRE</div>
         </div>
       </div>
-      <div class="phone"><div class="screen"></div></div>
+      <div class="phone"><div class="screen"><span class="ptime">10:08</span><div class="pface"></div><div class="pline"></div><div class="pline short"></div></div></div>
     </div>
   </section>
 
@@ -254,14 +287,14 @@
           <div class="resp-grid">
             <div class="resp-title">SPOTLIGHTS</div>
             <div class="resp-cards">
-              <div class="resp-card"></div>
-              <div class="resp-card"></div>
+              <div class="resp-card"><span>CLAIR OBSCUR<br>EXPEDITION 33</span></div>
+              <div class="resp-card"><span>FABLE</span></div>
               <div class="resp-card small"></div>
             </div>
           </div>
         </div>
       </div>
-      <div class="phone"><div class="screen"></div></div>
+      <div class="phone"><div class="screen"><span class="ptime">PAST 24 DAYS</span></div></div>
     </div>
   </section>
 
@@ -280,11 +313,11 @@
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
 
-  /* ---------- 3D mascot: low-res render + Bayer 4x4 dither ---------- */
-  const MW = 220, MH = 250;
+  /* ---------- 3D mascot: Three.js model + low-res Bayer 4x4 dither ---------- */
+  const MW = 260, MH = 300;
   let mascotReady = false;
   let poseTarget = 0;          // 0 = wave, 1 = point
-  let armR, armL, head, mascotGroup, eyeMeshes = [];
+  let mascotGroup, head, armR, armL, eyeMeshes = [];
   let renderer, scene, camera, rt, postScene, postCamera;
 
   function initMascot() {
@@ -295,110 +328,158 @@
     renderer.setClearColor(0x000000, 0);
 
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(32, MW / MH, 0.1, 50);
-    camera.position.set(0, 2.05, 9.0);
-    camera.lookAt(0, 1.82, 0);
+    camera = new THREE.PerspectiveCamera(32, MW / MH, 0.1, 60);
+    camera.position.set(0, 1.95, 8.8);
+    camera.lookAt(0, 1.55, 0);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x5a6470, 1.4));
-    const key = new THREE.DirectionalLight(0xffffff, 2.7);
-    key.position.set(2.5, 5, 6);
-    scene.add(key);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x5c6672, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 2.8);
+    key.position.set(-3, 6, 7); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff, 1.15);
+    fill.position.set(4.5, 2, 5); scene.add(fill);
     const rim = new THREE.DirectionalLight(0xffffff, 0.9);
-    rim.position.set(-4, 2, -3);
-    scene.add(rim);
+    rim.position.set(3, 4, -5); scene.add(rim);
 
-    const mat = (c, r = 0.88) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
-    const skin = mat(0xf3cdb2), skinDark = mat(0xd9a383), cap = mat(0xa4a9b0);
-    const headphone = mat(0x868b93), sweater = mat(0x86a4c2);
-    const dark = mat(0x17171c), hair = mat(0x4b3628);
+    const mat = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+    const skin = mat(0xf4d2b8), skinDark = mat(0xdfae91), blush = mat(0xe6b199);
+    const hair = mat(0x4a3425), cap = mat(0x868c95), headphone = mat(0x646a73), pad = mat(0x25282e);
+    const sweater = mat(0x86a3bf), dark = mat(0x16171c), white = mat(0xf7f6f1), teeth = mat(0xfaf8f2);
 
     mascotGroup = new THREE.Group();
     scene.add(mascotGroup);
-    mascotGroup.position.y = -0.05;
 
-    // torso + collar + neck
-    const torso = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), sweater);
-    torso.scale.set(1.06, 1.10, 0.72); torso.position.set(0, 0.92, 0);
+    // bust: lathed torso + shoulders + collar + neck
+    const prof = [
+      [0.86, 0.0], [0.98, 0.18], [0.97, 0.48], [0.86, 0.76],
+      [0.68, 0.98], [0.48, 1.14], [0.38, 1.28],
+    ].map(([x, y]) => new THREE.Vector2(x, y));
+    const torso = new THREE.Mesh(new THREE.LatheGeometry(prof, 44), sweater);
+    torso.scale.z = 0.68;
     mascotGroup.add(torso);
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.075, 10, 24), sweater);
-    collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.80, 0.02);
+    for (const sx of [-1, 1]) {
+      const sh = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), sweater);
+      sh.scale.set(1, 0.92, 0.86); sh.position.set(sx * 0.78, 0.92, 0);
+      mascotGroup.add(sh);
+    }
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.075, 10, 26), sweater);
+    collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.32, 0.02);
+    collar.scale.y = 0.82;
     mascotGroup.add(collar);
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.35, 0.34, 20), skin);
-    neck.position.set(0, 2.02, 0);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.31, 0.34, 22), skin);
+    neck.position.set(0, 1.48, 0);
     mascotGroup.add(neck);
 
     // head
-    head = new THREE.Group(); head.position.set(0, 2.56, 0); mascotGroup.add(head);
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.78, 36, 28), skin);
-    skull.scale.set(1, 1.03, 0.96); head.add(skull);
+    head = new THREE.Group(); head.position.set(0, 2.04, 0); mascotGroup.add(head);
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.86, 40, 30), skin);
+    skull.scale.set(1, 1.02, 0.95); head.add(skull);
+    const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 24), skin);
+    jaw.scale.set(1.12, 0.8, 0.92); jaw.position.set(0, -0.38, 0.15); head.add(jaw);
     for (const sx of [-1, 1]) {
-      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), skin);
-      ear.position.set(sx * 0.75, -0.03, 0); ear.scale.set(0.6, 1, 0.8); head.add(ear);
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), skin);
+      ear.position.set(sx * 0.84, -0.04, 0); ear.scale.set(0.55, 1, 0.8); head.add(ear);
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 10), blush);
+      cheek.position.set(sx * 0.46, -0.17, 0.66); cheek.scale.set(1, 0.7, 0.35); head.add(cheek);
     }
-    // hair
-    const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.805, 28, 20), hair);
-    hairBack.scale.set(1.01, 0.95, 0.98); hairBack.position.set(0, 0.09, -0.06); head.add(hairBack);
-    const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), hair);
-    tuft.scale.set(1.5, 0.48, 0.7); tuft.position.set(0.06, 0.58, 0.5); head.add(tuft);
 
-    // eyes, brows, nose, smile
+    // hair: back mass + curly fringe under the cap
+    const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.88, 30, 22), hair);
+    hairBack.scale.set(1.01, 0.94, 0.96); hairBack.position.set(0, 0.08, -0.06); head.add(hairBack);
+    const curlPos = [
+      [-0.61, 0.52, 0.53], [-0.38, 0.6, 0.63], [-0.13, 0.63, 0.68], [0.13, 0.63, 0.68],
+      [0.38, 0.6, 0.63], [0.61, 0.52, 0.53], [-0.69, 0.29, 0.36], [0.69, 0.29, 0.36],
+    ];
+    curlPos.forEach(([x, y, z], i) => {
+      const curl = new THREE.Mesh(new THREE.SphereGeometry(0.18 + (i % 2) * 0.025, 14, 10), hair);
+      curl.position.set(x, y, z); head.add(curl);
+    });
+
+    // eyes with a paper glint, brows, nose, open smile with teeth
     for (const sx of [-1, 1]) {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), dark);
-      eye.position.set(sx * 0.28, 0.12, 0.70); eye.scale.set(0.9, 1.15, 0.55);
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), dark);
+      eye.position.set(sx * 0.315, 0.1, 0.74); eye.scale.set(0.9, 1.1, 0.5);
       head.add(eye); eyeMeshes.push(eye);
-      const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.2, 4, 8), hair);
-      brow.rotation.z = Math.PI / 2 + sx * 0.16; brow.position.set(sx * 0.28, 0.36, 0.70);
-      head.add(brow);
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), white);
+      glint.position.set(sx * 0.278, 0.16, 0.835); head.add(glint);
+      const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.21, 4, 8), hair);
+      brow.rotation.z = Math.PI / 2 + sx * 0.15; brow.position.set(sx * 0.315, 0.4, 0.73); head.add(brow);
     }
     const nose = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), skinDark);
-    nose.position.set(0, -0.06, 0.8); nose.scale.set(0.9, 1, 0.8); head.add(nose);
-    const smile = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.052, 10, 24, Math.PI), dark);
-    smile.position.set(0, -0.2, 0.67); smile.rotation.z = Math.PI; smile.rotation.x = -0.25; head.add(smile);
+    nose.position.set(0, -0.07, 0.87); nose.scale.set(0.95, 1, 0.85); head.add(nose);
+    const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.31, 24, 16), dark);
+    mouth.position.set(0, -0.36, 0.73); mouth.scale.set(0.95, 0.52, 0.35); head.add(mouth);
+    const tooth = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.25, 4, 10), teeth);
+    tooth.rotation.z = Math.PI / 2; tooth.position.set(0, -0.27, 0.83); tooth.scale.z = 0.7; head.add(tooth);
+    const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 10), blush);
+    tongue.position.set(0, -0.43, 0.76); tongue.scale.set(1.2, 0.5, 0.4); head.add(tongue);
 
-    // flat cap: dome + brim + button
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.84, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2), cap);
-    dome.scale.set(1.02, 0.6, 1.0); dome.position.set(0, 0.34, -0.02); head.add(dome);
-    const brim = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 12), cap);
-    brim.scale.set(1.25, 0.14, 0.85); brim.position.set(0, 0.36, 0.56); brim.rotation.x = 0.12; head.add(brim);
-    const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), cap);
-    capBtn.position.set(0, 0.85, 0); head.add(capBtn);
+    // flat cap: dome + brim + seam band + button
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.94, 36, 20, 0, Math.PI * 2, 0, Math.PI / 2), cap);
+    dome.scale.set(1.03, 0.56, 1.02); dome.position.set(0, 0.42, -0.02); head.add(dome);
+    const brim = new THREE.Mesh(new THREE.SphereGeometry(0.67, 26, 14), cap);
+    brim.scale.set(1.3, 0.11, 0.82); brim.position.set(0, 0.39, 0.63); brim.rotation.x = 0.14; head.add(brim);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.925, 0.045, 10, 40), cap);
+    band.rotation.x = Math.PI / 2; band.position.set(0, 0.43, -0.02); band.scale.y = 1.02; head.add(band);
+    const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), cap);
+    capBtn.position.set(0, 0.96, 0); head.add(capBtn);
 
     // headphones
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.075, 12, 40, Math.PI), headphone);
-    band.position.set(0, 0.12, 0); band.scale.set(1.02, 1.0, 0.9); head.add(band);
+    const hband = new THREE.Mesh(new THREE.TorusGeometry(0.94, 0.075, 12, 44, Math.PI), headphone);
+    hband.position.set(0, 0.18, 0); hband.scale.set(1.02, 0.96, 0.88); head.add(hband);
     for (const sx of [-1, 1]) {
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.17, 22), headphone);
-      cup.rotation.z = Math.PI / 2; cup.position.set(sx * 0.86, -0.05, 0); head.add(cup);
-      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.19, 22), dark);
-      pad.rotation.z = Math.PI / 2; pad.position.set(sx * 0.8, -0.05, 0); head.add(pad);
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.18, 26), headphone);
+      cup.rotation.z = Math.PI / 2; cup.position.set(sx * 0.94, -0.06, 0.02); head.add(cup);
+      const cushion = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.21, 24), pad);
+      cushion.rotation.z = Math.PI / 2; cushion.position.set(sx * 0.88, -0.06, 0.02); head.add(cushion);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.035, 8, 28), pad);
+      ring.rotation.y = Math.PI / 2; ring.position.set(sx * 1.03, -0.06, 0.02); head.add(ring);
     }
 
-    // arms
-    const makeArm = (sx) => {
-      const pivot = new THREE.Group();
-      pivot.position.set(sx * 0.9, 1.58, 0.02);
-      const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.5, 8, 16), sweater);
-      sleeve.position.y = -0.42; pivot.add(sleeve);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 16), skin);
-      hand.position.y = -0.86; pivot.add(hand);
-      const finger = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.2, 6, 10), skin);
-      finger.position.set(0, -1.1, 0.04); pivot.add(finger);
-      mascotGroup.add(pivot);
-      return pivot;
-    };
+    // articulated arms with elbow and fingers
+    function makeArm(sx) {
+      const shoulder = new THREE.Group();
+      shoulder.position.set(sx * 0.82, 0.95, 0.0);
+      const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.3, 8, 18), sweater);
+      sleeve.position.y = -0.32; shoulder.add(sleeve);
+      const elbow = new THREE.Group(); elbow.position.y = -0.62; shoulder.add(elbow);
+      const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.24, 8, 18), sweater);
+      fore.position.y = -0.26; elbow.add(fore);
+      const hand = new THREE.Group(); hand.position.y = -0.52; elbow.add(hand);
+      const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.045, 8, 22), sweater);
+      cuff.rotation.x = Math.PI / 2; cuff.position.y = 0.03; hand.add(cuff);
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(0.19, 22, 16), skin);
+      palm.scale.set(1.05, 1.05, 0.7); palm.position.y = -0.13; hand.add(palm);
+      const fingers = [];
+      const xs = [0.115, 0.04, -0.035, -0.11];
+      const lens = [0.125, 0.145, 0.135, 0.11];
+      xs.forEach((fx, i) => {
+        const fg = new THREE.Group(); fg.position.set(fx, -0.26, 0.0);
+        const fm = new THREE.Mesh(new THREE.CapsuleGeometry(0.046, lens[i], 6, 10), skin);
+        fm.position.y = -(lens[i] * 0.5 + 0.025); fg.add(fm);
+        hand.add(fg); fingers.push(fg);
+      });
+      const thumb = new THREE.Group(); thumb.position.set(-sx * 0.17, -0.07, 0.05);
+      const tm = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.11, 6, 10), skin);
+      tm.position.y = -0.075; thumb.add(tm);
+      thumb.rotation.z = sx * 0.95;
+      hand.add(thumb);
+      mascotGroup.add(shoulder);
+      return { shoulder, elbow, hand, fingers, thumb };
+    }
     armR = makeArm(1); armL = makeArm(-1);
-    armL.rotation.z = -0.22;
-    armR.rotation.z = 2.42;
+    armL.shoulder.rotation.z = -0.2;
+    armL.elbow.rotation.z = -0.12;
+    armR.shoulder.rotation.z = 2.3;
 
-    // low-res scene target + fullscreen Bayer dither pass
-    rt = new THREE.WebGLRenderTarget(MW, MH, { depthBuffer: true, samples: 0 });
+    // low-res scene target + fullscreen Bayer 4x4 dither pass
+    rt = new THREE.WebGLRenderTarget(MW, MH, { depthBuffer: true, samples: 2 });
     postScene = new THREE.Scene();
     postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const postMat = new THREE.ShaderMaterial({
       uniforms: {
         uScene: { value: rt.texture },
-        uInk: { value: new THREE.Color('#0b1020') },
-        uPaper: { value: new THREE.Color('#f4f0e6') },
+        uInk: { value: new THREE.Color('#10142b') },
+        uPaper: { value: new THREE.Color('#f5f1e8') },
       },
       vertexShader: `
         varying vec2 vUv;
@@ -414,7 +495,8 @@
         void main() {
           vec4 c = texture2D(uScene, vUv);
           if (c.a < 0.5) discard;
-          float light = clamp(pow(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)), 1.0 / 2.4) * 1.32, 0.0, 1.0);
+          float light = pow(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)), 1.0 / 2.2);
+          light = smoothstep(0.05, 0.96, light);
           gl_FragColor = vec4(light > bayer4(gl_FragCoord.xy) ? uPaper : uInk, 1.0);
         }
       `,
@@ -430,25 +512,33 @@
 
   function animateMascot(now) {
     const t = now / 1000;
-    let zR, xR, yaw;
-    if (poseTarget === 0) {
-      zR = 2.42 + Math.sin(t * 6.4) * 0.26; xR = -0.1;
-      yaw = -0.10 + Math.sin(t * 0.8) * 0.03;
-    } else {
-      zR = Math.PI / 2 - 0.06 + Math.sin(t * 1.2) * 0.04; xR = -0.05;
-      yaw = 0.13 + Math.sin(t * 0.7) * 0.03;
-    }
-    armR.rotation.z += (zR - armR.rotation.z) * 0.12;
-    armR.rotation.x += (xR - armR.rotation.x) * 0.1;
-    armL.rotation.z += (-0.22 - armL.rotation.z) * 0.1;
-    mascotGroup.rotation.y += (yaw - mascotGroup.rotation.y) * 0.08;
-    mascotGroup.position.y = -0.05 + Math.sin(t * 1.5) * 0.045;
-    head.rotation.z = Math.sin(t * 1.1) * 0.03;
+    const wave = poseTarget === 0;
+    const yaw = wave ? -0.13 + Math.sin(t * 0.8) * 0.025 : 0.14 + Math.sin(t * 0.7) * 0.025;
+    const lerpTo = (o, k, target, f) => { o[k] += (target - o[k]) * f; };
+
+    lerpTo(armR.shoulder.rotation, 'z', wave ? 2.32 + Math.sin(t * 6.2) * 0.07 : 1.47 + Math.sin(t * 1.1) * 0.025, 0.1);
+    lerpTo(armR.shoulder.rotation, 'x', wave ? -0.38 : -0.18, 0.1);
+    lerpTo(armR.elbow.rotation, 'z', wave ? 0.52 + Math.sin(t * 6.2 + 0.7) * 0.3 : 0.03, 0.14);
+    lerpTo(armR.elbow.rotation, 'x', wave ? -0.05 : 0.0, 0.1);
+    lerpTo(armL.shoulder.rotation, 'z', -0.2 + Math.sin(t * 1.2) * 0.02, 0.08);
+    lerpTo(armL.elbow.rotation, 'z', -0.12, 0.08);
+
+    // fingers: open hand for waving, index only for pointing
+    armR.fingers.forEach((fg, i) => {
+      lerpTo(fg.rotation, 'x', wave ? 0.0 : (i === 0 ? 0.0 : -1.35), 0.16);
+      lerpTo(fg.scale, 'y', wave ? 1.0 : (i === 0 ? 1.12 : 0.72), 0.16);
+    });
+    lerpTo(armR.thumb.rotation, 'z', wave ? 0.95 : 0.35, 0.14);
+
+    lerpTo(mascotGroup.rotation, 'y', yaw, 0.08);
+    mascotGroup.position.y = Math.sin(t * 1.4) * 0.035;
+    mascotGroup.rotation.z = Math.sin(t * 0.9) * 0.012;
+    lerpTo(head.rotation, 'z', (wave ? 0.04 : 0.02) + Math.sin(t * 1.1) * 0.025, 0.1);
     head.rotation.x = Math.sin(t * 0.9) * 0.02;
 
-    const blink = (t % 4.2) > 4.05 ? 0.15 : 1;
+    const blink = (t % 4.4) > 4.22 ? 0.12 : 1;
     for (const eye of eyeMeshes) {
-      eye.scale.y += ((1.15 * blink) - eye.scale.y) * 0.4;
+      eye.scale.y += ((1.1 * blink) - eye.scale.y) * 0.4;
     }
 
     renderer.setRenderTarget(rt);
@@ -482,12 +572,12 @@
   // per-section character layout: [anchor, widthFraction, bottomFraction, pose, flipped]
   // anchor: 'r' = pinned right, 'l' = pinned left
   const layouts = [
-    ['r', 0.36, -0.03, 0, false],  // hero
-    ['l', 0.24, -0.03, 1, false],  // about
-    ['l', 0.25, -0.03, 1, false],  // p1
-    ['r', 0.25, -0.03, 1, true],   // p2
+    ['r', 0.39, -0.03, 0, false],  // hero
+    ['l', 0.26, -0.03, 1, false],  // about
+    ['l', 0.27, -0.03, 1, false],  // p1
+    ['r', 0.27, -0.03, 1, true],   // p2
   ];
-  const ASPECT = 250 / 220;
+  const ASPECT = 300 / 260;
 
   function layout(s) {
     const i = Math.min(layouts.length - 2, Math.floor(s));

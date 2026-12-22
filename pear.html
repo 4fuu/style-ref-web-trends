@@ -53,7 +53,7 @@
   }
   /* hairline grid + registration marks */
   .gridlines { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
-  .gridlines i { position: absolute; background: rgba(230,242,250,.30); }
+  .gridlines i { position: absolute; background: rgba(230,242,250,.38); }
   .gridlines .v1 { left: 6.4%; top: 0; width: 1px; height: 100%; }
   .gridlines .v2 { left: 78%; top: 0; width: 1px; height: 100%; }
   .gridlines .h1 { top: 30.5%; left: 0; height: 1px; width: 100%; }
@@ -193,6 +193,7 @@
   .next .cta { background: var(--blue); animation: none; }
   .next .cta:hover { background: var(--blue-deep); }
   .next-art { flex: 0 0 30vw; height: 76vh; position: relative; display: flex; align-items: flex-end; justify-content: center; z-index: 2; }
+  .next-art .frame { position: absolute; inset: -3% -5% 2% -5%; border: 1px solid rgba(20,22,26,.14); pointer-events: none; }
   .next-art .disc {
     position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%;
     background: linear-gradient(180deg, #6bb6e8, var(--blue)); bottom: 4%; left: 50%; transform: translateX(-50%);
@@ -298,6 +299,7 @@
         <div class="next-art">
           <div class="disc"></div>
           <img src="./assets/pear_figure.png" alt="">
+          <div class="frame"></div>
         </div>
       </section>
 

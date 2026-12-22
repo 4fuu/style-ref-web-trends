@@ -26,7 +26,7 @@ Four ways a landing page makes an entrance: a curtain that opens on a classical 
 
 [![Andreas: pixel clouds press in, glitch the headline and collapse into a pixel block inside the next headline.](examples/media/andreas.gif)](examples/media/andreas.mp4)
 
-**Sebg — scroll follow.** A real 3D mascot, built from Three.js primitives, is rendered at 220 × 250 px and passed through a Bayer 4 × 4 dither shader in ink on paper — the same low-res dithered look as the original site. It waves in the hero, then stays fixed as a guide that points at the about text and the two project cards (Jaeger-LeCoultre, Respawwwn) while the sections scroll past. [Demo](sebg.html) · [Clip (MP4)](examples/media/sebg.mp4)
+**Sebg — scroll follow.** A real 3D mascot, built from Three.js primitives, is rendered at 260 × 300 px and passed through a Bayer 4 × 4 dither shader in ink on paper — the same low-res dithered look as the original site. It waves in the hero, then stays fixed as a guide that points at the about text and the two project cards (Jaeger-LeCoultre, Respawwwn) while the sections scroll past. [Demo](sebg.html) · [Clip (MP4)](examples/media/sebg.mp4)
 
 [![Sebg: a dithered 3D mascot waves, then points at project cards as the page scrolls.](examples/media/sebg.gif)](examples/media/sebg.mp4)
 
