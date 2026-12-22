@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027 审美趋势 · 四个网页设计复刻</title>
+<title>2027 审美趋势 · 网页风格参考</title>
 <link rel="stylesheet" href="./fonts/local-fonts.css">
 <style>
   :root {
     --ink: #14161a;
     --muted: #6d6f75;
     --paper: #f2efe9;
+    --line: #e2ded5;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--paper); color: var(--ink); }
@@ -18,6 +19,7 @@
     padding: clamp(28px, 5vw, 72px);
     -webkit-font-smoothing: antialiased;
   }
+  a { color: inherit; text-decoration: none; }
   header { max-width: 1240px; margin: 0 auto clamp(28px, 4vw, 56px); }
   .eyebrow {
     font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
@@ -30,7 +32,7 @@
   }
   h1 em { font-style: italic; }
   header p {
-    margin-top: 18px; max-width: 560px; color: var(--muted);
+    margin-top: 18px; max-width: 620px; color: var(--muted);
     font-size: 15px; line-height: 1.7;
   }
   .grid {
@@ -38,104 +40,155 @@
     display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2.4vw, 30px);
   }
   .card {
-    display: block; text-decoration: none; color: inherit;
     background: #fff; border-radius: 18px; overflow: hidden;
     box-shadow: 0 1px 0 rgba(20,22,26,.06), 0 18px 40px -28px rgba(20,22,26,.35);
+    display: flex; flex-direction: column;
     transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s;
   }
-  .card:hover { transform: translateY(-6px); box-shadow: 0 28px 60px -30px rgba(20,22,26,.45); }
-  .preview { aspect-ratio: 16 / 10; overflow: hidden; background: #e9e7e2; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 28px 60px -30px rgba(20,22,26,.45); }
+  .preview { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #e9e7e2; }
   .preview img {
-    width: 100%; height: 100%; display: block; object-fit: cover; object-position: center;
+    width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top;
     transition: transform .7s cubic-bezier(.2,.7,.2,1);
   }
-  .card:hover .preview img { transform: scale(1.035); }
-  .meta { padding: 18px 22px 22px; display: flex; align-items: flex-start; gap: 16px; }
+  .card:hover .preview img { transform: scale(1.03); }
+  .preview .open {
+    position: absolute; right: 14px; top: 14px; font-size: 11px; letter-spacing: .08em;
+    background: rgba(11,13,16,.72); color: #fff; padding: 7px 12px; border-radius: 999px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background .3s;
+  }
+  .preview:hover .open { background: rgba(11,13,16,.92); }
+  .meta { padding: 18px 22px 6px; display: flex; align-items: flex-start; gap: 16px; }
   .num {
     font-family: 'Instrument Serif', serif; font-size: 22px; color: #b3aea3; line-height: 1;
     padding-top: 3px; min-width: 30px;
   }
   .meta h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 27px; letter-spacing: -.01em; }
   .meta .tags { margin-top: 6px; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
-  .meta .go {
-    margin-left: auto; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
-    border: 1px solid #e2ded5; border-radius: 999px; padding: 8px 14px; color: var(--ink);
-    white-space: nowrap; transition: background .3s, color .3s, border-color .3s;
+  .meta p { margin-top: 10px; font-size: 13px; line-height: 1.6; color: #4e5259; max-width: 520px; }
+  .actions {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 16px 22px 20px 68px;
   }
-  .card:hover .go { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn {
+    font-size: 12px; letter-spacing: .02em; padding: 8px 13px; border-radius: 999px;
+    border: 1px solid var(--line); color: #2a2d33; transition: background .25s, color .25s, border-color .25s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: #f2efe9; border-color: #cfc9bc; }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { background: #23262c; }
   footer {
     max-width: 1240px; margin: clamp(34px, 5vw, 64px) auto 0; padding-top: 20px;
-    border-top: 1px solid #ddd8cd; display: flex; flex-wrap: wrap; gap: 10px 28px;
-    font-size: 12.5px; color: var(--muted);
+    border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 28px;
+    font-size: 12.5px; color: var(--muted); line-height: 1.6;
   }
-  footer a { color: inherit; }
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
-    .meta { padding: 15px 16px 18px; }
-    .meta .go { display: none; }
+    .meta { padding: 15px 16px 4px; }
+    .actions { padding: 12px 16px 16px 62px; }
   }
 </style>
 </head>
 <body>
   <header>
-    <div class="eyebrow">2027 Aesthetic Trends · Demo Replica</div>
-    <h1>2027 审美趋势<br><em>四个网页设计复刻</em></h1>
-    <p>复刻自「浩辰 Alex(AI 版)」《2027 审美趋势 | 高级感设计第二期》里拆解的 4 个网站，并对照原站校准了字体、配色和动效。点开卡片进入可滚动的完整 demo。</p>
+    <div class="eyebrow">2027 Aesthetic Trends · Style Reference</div>
+    <h1>2027 审美趋势<br><em>网页风格参考</em></h1>
+    <p>整理自「浩辰 Alex(AI 版)」《2027 审美趋势 | 高级感设计第二期》里拆解的 4 个网站。每张卡片给出原站链接、滚动录屏和截图；截图与录屏均直接取自各原站。</p>
   </header>
 
   <main class="grid">
-    <a class="card" href="./pear.html">
-      <div class="preview"><img src="./assets/preview-pear.jpg" alt="Pear 首屏：蓝色背景、单行衬线标题与右侧古典油画人物"></div>
+    <article class="card">
+      <a class="preview" href="https://pear.no/" target="_blank" rel="noopener">
+        <img src="./examples/media/pear-hero.jpg" alt="Pear 原站首屏截图：蓝色背景、单行衬线标题与拉动幕布的古典人物">
+        <span class="open">访问原站 ↗</span>
+      </a>
       <div class="meta">
         <div class="num">01</div>
         <div>
           <h2>PEAR</h2>
           <div class="tags">衬线体 · 古典油画 · curtain reveal 拉帘揭幕</div>
+          <p>古典油画蓝底、单行衬线标题，人物从幕布后走出；滚动时织物幕布扫过整屏。</p>
         </div>
-        <div class="go">打开 Demo</div>
       </div>
-    </a>
+      <div class="actions">
+        <a class="btn primary" href="https://pear.no/" target="_blank" rel="noopener">访问原站 ↗</a>
+        <a class="btn" href="./examples/media/pear.mp4" target="_blank" rel="noopener">观看录屏</a>
+        <a class="btn" href="./examples/media/pear-hero.jpg" target="_blank" rel="noopener">首屏截图</a>
+        <a class="btn" href="./examples/media/pear-scroll.jpg" target="_blank" rel="noopener">滚动截图</a>
+      </div>
+    </article>
 
-    <a class="card" href="./topology.html">
-      <div class="preview"><img src="./assets/preview-topology.jpg" alt="Topology 首屏：银白波纹与浅彩虹漩涡"></div>
+    <article class="card">
+      <a class="preview" href="https://www.topology.vc/" target="_blank" rel="noopener">
+        <img src="./examples/media/topology-scroll.jpg" alt="Topology 原站截图：浅灰背景上的 Meet us at the edge. 与虹彩圆环">
+        <span class="open">访问原站 ↗</span>
+      </a>
       <div class="meta">
         <div class="num">02</div>
         <div>
           <h2>TOPOLOGY</h2>
           <div class="tags">无衬线细体 · 镭射波纹 · scroll zoom 滚动缩放</div>
+          <p>银白场域里的 WebGL 丝带与虹彩圆环；滚动时镜头一路推进到场景深处。</p>
         </div>
-        <div class="go">打开 Demo</div>
       </div>
-    </a>
+      <div class="actions">
+        <a class="btn primary" href="https://www.topology.vc/" target="_blank" rel="noopener">访问原站 ↗</a>
+        <a class="btn" href="./examples/media/topology.mp4" target="_blank" rel="noopener">观看录屏</a>
+        <a class="btn" href="./examples/media/topology-hero.jpg" target="_blank" rel="noopener">首屏截图</a>
+        <a class="btn" href="./examples/media/topology-scroll.jpg" target="_blank" rel="noopener">滚动截图</a>
+      </div>
+    </article>
 
-    <a class="card" href="./andreas.html">
-      <div class="preview"><img src="./assets/preview-andreas.jpg" alt="Andreas 首屏：天蓝像素云与斜体衬线标题"></div>
+    <article class="card">
+      <a class="preview" href="https://andreas.vision/" target="_blank" rel="noopener">
+        <img src="./examples/media/andreas-hero.jpg" alt="Andreas 原站首屏截图：天蓝像素云与斜体衬线标题">
+        <span class="open">访问原站 ↗</span>
+      </a>
       <div class="meta">
         <div class="num">03</div>
         <div>
           <h2>ANDREAS</h2>
           <div class="tags">衬线斜体 · 天蓝像素云 · scroll morph 滚动变形</div>
+          <p>天蓝像素云框住斜体衬线大标题；滚动时云层挤压、标题变形，过渡到下一个区块。</p>
         </div>
-        <div class="go">打开 Demo</div>
       </div>
-    </a>
+      <div class="actions">
+        <a class="btn primary" href="https://andreas.vision/" target="_blank" rel="noopener">访问原站 ↗</a>
+        <a class="btn" href="./examples/media/andreas.mp4" target="_blank" rel="noopener">观看录屏</a>
+        <a class="btn" href="./examples/media/andreas-hero.jpg" target="_blank" rel="noopener">首屏截图</a>
+        <a class="btn" href="./examples/media/andreas-scroll.jpg" target="_blank" rel="noopener">滚动截图</a>
+      </div>
+    </article>
 
-    <a class="card" href="./sebg.html">
-      <div class="preview"><img src="./assets/preview-sebg.jpg" alt="Sebg 首屏：蓝色背景、圆体标题与抖动渲染的 3D 小人"></div>
+    <article class="card">
+      <a class="preview" href="https://www.sebg.ch/" target="_blank" rel="noopener">
+        <img src="./examples/media/sebg-hero.jpg" alt="Sebg 原站首屏截图：蓝色背景、圆体标题与点阵 3D 小人">
+        <span class="open">访问原站 ↗</span>
+      </a>
       <div class="meta">
         <div class="num">04</div>
         <div>
           <h2>SEBG</h2>
-          <div class="tags">圆体 · 3D 小人抖动渲染 · scroll follow 滚动跟随</div>
+          <div class="tags">圆体 · 点阵小人 · scroll follow 滚动跟随</div>
+          <p>抖动渲染的 3D 点阵小人先挥手，随后跟随滚动充当讲解员，带你浏览项目。</p>
         </div>
-        <div class="go">打开 Demo</div>
       </div>
-    </a>
+      <div class="actions">
+        <a class="btn primary" href="https://www.sebg.ch/" target="_blank" rel="noopener">访问原站 ↗</a>
+        <a class="btn" href="./examples/media/sebg.mp4" target="_blank" rel="noopener">观看录屏</a>
+        <a class="btn" href="./examples/media/sebg-hero.jpg" target="_blank" rel="noopener">首屏截图</a>
+        <a class="btn" href="./examples/media/sebg-scroll.jpg" target="_blank" rel="noopener">滚动截图</a>
+      </div>
+    </article>
   </main>
 
   <footer>
-    <span>复刻参考：@浩辰 Alex(AI 版) · 2027 审美趋势 | 高级感设计第二期</span>
-    <span>原站参考：pear.no · topology.vc · andreas.vision · sebg.ch</span>
+    <span>灵感来源：@浩辰 Alex(AI 版) · 2027 审美趋势 | 高级感设计第二期</span>
+    <span>原站：pear.no · topology.vc · andreas.vision · sebg.ch</span>
+    <span>截图与录屏均取自各原站，版权归原作者所有。</span>
   </footer>
 </body>
 </html>

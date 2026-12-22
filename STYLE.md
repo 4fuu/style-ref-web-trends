@@ -1,45 +1,45 @@
 # Web Trends 2027
 
-A visual style reference for four 2027 web design directions: classical painting blue behind a curtain reveal, a silver vortex with pastel rainbow grooves driven by scroll zoom, sky-blue pixel clouds that collapse into a serif headline, and a dithered 3D mascot that follows the scroll.
+A visual style reference for four 2027 web design directions: classical painting blue behind a curtain reveal, a silver WebGL field with an iridescent ring, sky-blue pixel clouds around an italic serif headline, and a halftone 3D mascot that follows the scroll.
 
-This repository is a reference implementation, not a general-purpose library. Each style is a standalone HTML page with inline CSS and JavaScript; fonts and images are local, and preview clips are included.
+This repository is a curated reference, not an implementation. Each style links to the original site and ships a scroll recording plus hero and scroll screenshots captured from it. All designs remain the property of their authors.
 
 ## What to study
 
-**Pear — curtain reveal**
+**01 Pear — curtain reveal**
 - One saturated sky blue (#0d64a9) with warm cream text, hairline grid marks and a single classical oil-painting figure.
-- Type is a high-contrast display serif (Fraunces, standing in for Flecha) at a single-line display size, with a small sans-serif supporting layer.
-- The hero curtain sits at the right and slides aside on load; a full-screen close-up of the woven fabric (cream trim on dark cloth) sweeps across on scroll to change scenes.
+- Type is a high-contrast display serif (Flecha) at a single-line display size, with a small sans-serif supporting layer.
+- The curtain sits at the right and opens as the figure steps out; on scroll a full-screen close-up of the woven fabric (cream trim on dark cloth) sweeps across to change scenes.
 - The wipe is driven by scroll progress, so it can be scrubbed both ways.
 
-**Topology — scroll zoom**
-- Rings are spaced linearly in radius, so zooming scales them up like a camera push instead of merely sliding a texture.
-- The vortex is one WebGL fragment shader; the scroll changes two uniforms, `u_zoom` and `u_color`.
-- Colour stays mostly silver and white; pastel rainbow rides the shadow grooves and grows stronger as the dive goes deeper. The dark eye fades out early.
-- Three beats of copy carry the story: "Meet us at the edge." leaves, "You jump..." arrives, then "We jump...".
+**02 Topology — scroll zoom**
+- A silver-white WebGL field with a fine gradient, a soft ribbon and an iridescent ring object; the heading sits large and thin at the lower left.
+- Type is a light grotesk (Lazare Grotesk) with generous scale and tight leading, plus a small mono supporting layer.
+- Scroll pushes the camera deeper into the 3D scene instead of moving the page; the canvas fades in slowly after load.
+- Keep the palette near monochrome and let the rainbow appear only on the ring.
 
-**Andreas — scroll morph**
-- Three layers: a centered italic serif headline, a soft off-white background, and blocky sky-blue pixel clouds around the edges with checker-dither cells.
-- Scroll runs three phases: the clouds press inward while the headline glitches in horizontal slices, then everything converges into a compact pixel block, then the block lands inside the next headline (Design ▓ Engineer who ships growth).
-- Both the clouds and the compact block are drawn on canvas; no images are needed for the morph.
+**03 Andreas — scroll morph**
+- Three layers: a centered italic serif headline (TRJN DaVinci), a soft off-white background, and blocky sky-blue pixel clouds around the edges with checker-dither cells.
 - The nav is a white pill with a pixel mark on the left and a black pill plus circular arrow button on the right.
+- Scroll presses the clouds inward, glitches the headline in horizontal slices and hands off to the next section ("Design Engineer who ships growth") with project cards below.
+- The clouds use a narrow four-tone blue palette, so the motion stays playful without getting loud.
 
-**Sebg — scroll follow**
-- The mascot is a simple Three.js model (spheres, capsules and cylinders) rendered at 260 × 300 px, then passed through a fullscreen Bayer 4 × 4 dither shader that maps luminance to two tones: ink (#10142b) and paper (#f5f1e8). The canvas uses `image-rendering: pixelated`.
-- It waves in the hero, then becomes a fixed guide that slides between left and right, switches to a pointing pose, mirrors on the right, and changes speech bubbles as the about and project sections scroll past.
-- Type is Funnel Display for headings and Space Grotesk for body, on saturated blue (#2660e6) and light paper-grey sections with rounded top corners.
-- Project sections carry CSS-built browser and phone mockups rather than screenshots.
+**04 Sebg — scroll follow**
+- A Three.js mascot rendered at low resolution and passed through a Bayer 4 × 4 dither shader in ink on paper; the canvas is pixelated and the figure is a clean bust with cap, headphones and sweater.
+- It waves in the blue hero, then stays fixed as a guide that moves left and right, switches to a pointing pose and changes speech bubbles as the about and project sections scroll past.
+- Type is Funnel Display for headings and Space Grotesk for body, on saturated blue (#2660e6), light paper-grey about section and teal / lavender project sections.
+- Project sections pair a browser mockup with a phone mockup rather than flat screenshots.
 
 ## Media
 
-- [Overview](examples/media/overview.mp4) - the four styles side by side.
-- [Pear clip](examples/media/pear.mp4) - curtain opens on load, then sweeps across the screen on scroll.
-- [Topology clip](examples/media/topology.mp4) - scroll dives into the vortex: You jump... then We jump...
-- [Andreas clip](examples/media/andreas.mp4) - clouds press in, the headline glitches and collapses into a pixel block.
-- [Sebg clip](examples/media/sebg.mp4) - the dithered 3D mascot waves, then points at project cards.
-- [Key frames](examples/media/preview.png) - one representative state from each style.
+- [Overview](examples/media/overview.mp4) - the four original sites side by side.
+- [Pear recording](examples/media/pear.mp4) · [hero](examples/media/pear-hero.jpg) · [scroll](examples/media/pear-scroll.jpg)
+- [Topology recording](examples/media/topology.mp4) · [hero](examples/media/topology-hero.jpg) · [scroll](examples/media/topology-scroll.jpg)
+- [Andreas recording](examples/media/andreas.mp4) · [hero](examples/media/andreas-hero.jpg) · [scroll](examples/media/andreas-scroll.jpg)
+- [Sebg recording](examples/media/sebg.mp4) · [hero](examples/media/sebg-hero.jpg) · [scroll](examples/media/sebg-scroll.jpg)
+- [Key frames](examples/media/preview.png) - one representative state from each original site.
 
-## Run
+## View
 
 Serve the repository root:
 
