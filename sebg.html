@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="./fonts/local-fonts.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: #2f5bff; }
+  html { background: #2660e6; }
   body {
-    font-family: 'Fredoka', 'Inter', system-ui, sans-serif; color: #fff;
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; color: #fff;
     overflow-x: hidden; -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
@@ -23,373 +23,504 @@
   }
   .demo-chip:hover { background: rgba(16,20,40,.9); }
 
-  .scroll-wrap { height: 340vh; position: relative; }
-  .stage {
-    --bg: #2f5bff;
-    position: sticky; top: 0; height: 100vh; overflow: hidden;
-    background: var(--bg); transition: color .35s;
-  }
+  /* ---------- sections ---------- */
+  section { position: relative; min-height: 100vh; overflow: hidden; }
+  .grid-bg { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
+    background-size: 12.5vw 100%; }
 
+  /* hero */
+  .hero { background: #2660e6; }
   .nav {
-    position: absolute; top: 0; left: 0; right: 0; z-index: 6;
-    padding: 24px 4vw; display: flex; justify-content: space-between; align-items: flex-start;
-    color: #fff; transition: color .35s;
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    padding: 22px 4vw; display: flex; justify-content: space-between; align-items: flex-start;
   }
-  .who { font-size: 15px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
-  .who small { display: block; font-size: 12px; font-weight: 400; opacity: .72; margin-top: 2px; }
+  .who { font-family: 'Funnel Display', sans-serif; font-size: 16px; font-weight: 500; line-height: 1.2; }
+  .who small { display: block; font-size: 12.5px; font-weight: 400; opacity: .82; margin-top: 3px; }
   .touch {
-    background: #fff; color: #1b2653; font-family: 'Inter', sans-serif; font-weight: 500;
-    font-size: 11.5px; padding: 10px 17px; border-radius: 999px;
-    display: inline-flex; gap: 8px; align-items: center; transition: background .35s, color .35s, transform .3s;
+    background: #fff; color: #17204a; font-family: 'Funnel Display', sans-serif; font-weight: 500;
+    font-size: 12.5px; padding: 11px 17px; border-radius: 999px;
+    display: inline-flex; gap: 8px; align-items: center; transition: transform .3s;
   }
   .touch:hover { transform: translateY(-2px); }
-  .stage.on-light .nav { color: #10162e; }
-  .stage.on-light .touch { background: #10162e; color: #fff; }
-
   .headline {
-    position: absolute; left: 5vw; top: 44%; transform: translateY(-50%);
-    z-index: 4; will-change: transform, opacity;
+    position: absolute; left: 4.6vw; top: 42%; transform: translateY(-50%); z-index: 3;
   }
   .headline h1 {
-    font-family: 'Fredoka', sans-serif; font-weight: 600;
-    font-size: clamp(52px, 8.4vw, 138px); line-height: .95; letter-spacing: -.025em;
-    color: #fff;
+    font-family: 'Funnel Display', sans-serif; font-weight: 600;
+    font-size: clamp(54px, 8.4vw, 132px); line-height: .96; letter-spacing: -.03em;
+    color: #f4f6ff;
   }
   .scroll-tip {
-    position: absolute; right: 4vw; bottom: 26px; z-index: 4;
-    font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
-    color: rgba(255,255,255,.85); display: inline-flex; align-items: center; gap: 9px;
+    position: absolute; left: 4.6vw; bottom: 30px; z-index: 4;
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.8);
+    display: inline-flex; align-items: center; gap: 9px;
   }
-  .scroll-tip i {
-    width: 1px; height: 24px; background: linear-gradient(rgba(255,255,255,.9), transparent);
-    animation: drip 2s ease-in-out infinite;
-  }
+  .scroll-tip i { width: 1px; height: 24px; background: linear-gradient(rgba(255,255,255,.9), transparent); animation: drip 2s ease-in-out infinite; }
 
-  /* character + speech bubble */
-  .char-holder { position: absolute; left: 0; top: 0; z-index: 5; will-change: transform, width; }
-  .char-holder canvas {
-    display: block; width: 100%; height: auto;
-    animation: bob 3.6s ease-in-out infinite;
-    filter: drop-shadow(0 18px 22px rgba(10, 20, 70, .22));
+  /* about */
+  .about {
+    background: #eef0f3; color: #141a2e; border-radius: 26px 26px 0 0; margin-top: -26px;
+    z-index: 2; display: flex; justify-content: flex-end; align-items: flex-start;
+    padding: 12vh 6vw 0 42vw;
   }
-  .bubble {
-    position: absolute; right: 54%; top: 2%; width: max-content; max-width: 230px;
-    background: #fff; color: #17204a; font-family: 'Inter', sans-serif; font-size: 12.5px;
-    line-height: 1.5; padding: 12px 15px; border-radius: 14px;
-    box-shadow: 0 16px 34px -14px rgba(10, 20, 70, .35);
-    transition: right .5s cubic-bezier(.2,.7,.2,1), left .5s cubic-bezier(.2,.7,.2,1), opacity .3s;
+  .about .grid-bg { background-image: linear-gradient(90deg, rgba(20,26,46,.06) 1px, transparent 1px); }
+  .about p {
+    font-family: 'Funnel Display', sans-serif; font-weight: 500;
+    font-size: clamp(22px, 2.5vw, 38px); line-height: 1.28; letter-spacing: -.015em; max-width: 640px;
   }
-  .bubble::after {
-    content: ''; position: absolute; right: 16px; bottom: -6px;
-    border: 7px solid transparent; border-top-color: #fff; border-bottom: 0;
-  }
-  .char-holder.presenting .bubble { right: auto; left: 58%; top: 0%; max-width: 210px; }
-  .char-holder.presenting .bubble::after { right: auto; left: -9px; bottom: 14px; border: 7px solid transparent; border-right-color: #fff; border-left: 0; }
-  .bubble.flip { animation: bubbleIn .35s ease both; }
+  .about p em { font-style: normal; color: #2660e6; }
 
-  /* project cards */
-  .cards {
-    position: absolute; left: 37vw; top: 50%; transform: translateY(-50%);
-    width: min(54vw, 580px); height: min(66vh, 470px); z-index: 3;
+  /* projects */
+  .project { border-radius: 26px 26px 0 0; margin-top: -26px; z-index: 3; padding: 9vh 5vw 0; }
+  .project.p1 { background: #0d3b4f; color: #f2f6f8; }
+  .project.p2 { background: #c8b0ef; color: #141a2e; z-index: 4; }
+  .proj-head { display: flex; align-items: center; justify-content: center; gap: 26px; margin-bottom: 5vh; }
+  .proj-head h2 {
+    font-family: 'Funnel Display', sans-serif; font-weight: 500; letter-spacing: -.02em;
+    font-size: clamp(30px, 3.2vw, 50px);
   }
-  .card {
-    position: absolute; inset: 0; border-radius: 22px; overflow: hidden;
-    background: #fff; color: #10162e; opacity: 0; will-change: transform, opacity;
-    box-shadow: 0 34px 70px -34px rgba(10, 20, 60, .5), 0 2px 0 rgba(10,20,60,.04);
+  .view-pill {
+    background: #fff; color: #141a2e; font-family: 'Funnel Display', sans-serif; font-weight: 500;
+    font-size: 12.5px; padding: 10px 16px; border-radius: 999px; white-space: nowrap;
+    display: inline-flex; gap: 8px; align-items: center;
+  }
+  .p2 .proj-head { justify-content: space-between; padding: 0 2vw; }
+  .mock-wrap { position: relative; height: 56vh; max-width: 900px; margin: 0 auto; }
+  .browser {
+    position: absolute; left: 8%; right: 4%; top: 0; bottom: 4%;
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 60px -28px rgba(0,0,0,.55);
     display: flex; flex-direction: column;
   }
-  .card-bar {
-    display: flex; align-items: center; gap: 6px; padding: 13px 18px;
-    font-family: 'Inter', sans-serif; font-size: 10.5px; color: #7d879b;
-    border-bottom: 1px solid #edf0f5;
+  .browser-bar {
+    height: 26px; display: flex; align-items: center; gap: 5px; padding: 0 12px;
+    border-bottom: 1px solid #e8ebf0; font-size: 9px; color: #8a93a3; font-family: 'Inter', sans-serif;
   }
-  .card-bar b { width: 8px; height: 8px; border-radius: 50%; background: #dfe4ec; display: inline-block; }
-  .card-bar span { margin-left: 8px; letter-spacing: .02em; }
-  .card-body { flex: 1; padding: 20px 22px 22px; display: flex; gap: 22px; align-items: stretch; min-height: 0; }
-  .card-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
-  .card-info .kicker { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #8d97a9; }
-  .card-info h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.05; letter-spacing: -.015em; }
-  .card-info p { font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.65; color: #5d687c; }
-  .card-info .tag {
-    align-self: flex-start; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .06em;
-    background: #eef3ff; color: #2f5bff; padding: 6px 10px; border-radius: 999px; margin-top: 4px;
+  .browser-bar b { width: 7px; height: 7px; border-radius: 50%; background: #dde2ea; }
+  .browser-bar span { margin: 0 auto; padding-right: 26px; }
+  .browser-body { flex: 1; position: relative; overflow: hidden; }
+  .phone {
+    position: absolute; left: 0; bottom: -2%; width: 17%; aspect-ratio: 9 / 17.5;
+    background: #0d1118; border-radius: 22px; padding: 5px; z-index: 3;
+    box-shadow: 0 26px 44px -20px rgba(0,0,0,.6);
   }
+  .phone .screen { width: 100%; height: 100%; border-radius: 17px; overflow: hidden; background: #f4f5f7; position: relative; }
 
-  /* mock 1: phone booking flow */
-  .mock-phone {
-    flex: 0 0 38%; max-width: 190px; background: #10162e; border-radius: 20px; padding: 6px;
-    box-shadow: 0 18px 30px -16px rgba(16, 22, 46, .5); align-self: center;
+  /* p1 mock: watch */
+  .p1 .browser-body { background: linear-gradient(160deg, #f4f4f5, #dfe2e6); }
+  .p1 .watch-hero {
+    position: absolute; inset: 0;
+    background: radial-gradient(60% 90% at 62% 50%, #4a5566 0%, #1b222d 55%, #0c1118 100%);
   }
-  .mock-phone .screen { background: #fff; border-radius: 15px; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
-  .mock-phone .top { background: linear-gradient(160deg, #4d74ff, #2f5bff); color: #fff; padding: 14px 12px 16px; }
-  .mock-phone .top small { font-family: 'Inter', sans-serif; font-size: 8px; opacity: .8; letter-spacing: .1em; text-transform: uppercase; }
-  .mock-phone .top strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 16px; margin-top: 3px; }
-  .mock-phone .rows { padding: 10px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
-  .mock-phone .row { height: 9px; border-radius: 5px; background: #e9eef7; }
-  .mock-phone .row.w60 { width: 60%; }
-  .mock-phone .row.w80 { width: 80%; }
-  .mock-phone .slot { display: flex; gap: 5px; margin-top: 2px; }
-  .mock-phone .slot i { flex: 1; height: 20px; border-radius: 6px; background: #eef3ff; border: 1px solid #d6e0fa; }
-  .mock-phone .slot i.on { background: #2f5bff; border-color: #2f5bff; }
-  .mock-phone .btn { margin-top: auto; height: 26px; border-radius: 8px; background: #10162e; display: flex; align-items: center; justify-content: center; }
-  .mock-phone .btn::after { content: ''; width: 42%; height: 5px; border-radius: 3px; background: #fff; opacity: .85; }
-
-  /* mock 2: design system */
-  .mock-system { flex: 0 0 40%; align-self: center; display: flex; flex-direction: column; gap: 10px; }
-  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .swatches i { aspect-ratio: 1; border-radius: 9px; }
-  .swatches i:nth-child(1) { background: #10162e; }
-  .swatches i:nth-child(2) { background: #2f5bff; }
-  .swatches i:nth-child(3) { background: #7ea0ff; }
-  .swatches i:nth-child(4) { background: #dbe5ff; }
-  .type-spec {
-    background: #f4f7fc; border-radius: 14px; padding: 12px 14px; display: flex; align-items: baseline; justify-content: space-between;
-  }
-  .type-spec strong { font-family: 'Fredoka', sans-serif; font-size: 46px; line-height: 1; letter-spacing: -.03em; color: #10162e; }
-  .type-spec span { font-family: 'Inter', sans-serif; font-size: 9px; color: #7d879b; }
-  .bars { display: flex; flex-direction: column; gap: 6px; }
-  .bars i { height: 8px; border-radius: 5px; background: #e7ecf6; }
-  .bars i:nth-child(1) { width: 88%; }
-  .bars i:nth-child(2) { width: 66%; }
-  .bars i:nth-child(3) { width: 44%; }
-
-  /* mock 3: dark watch editorial */
-  .card.dark { background: #0b1226; color: #f2f5ff; }
-  .card.dark .card-bar { border-bottom-color: rgba(255,255,255,.08); color: #8b96b5; }
-  .card.dark .card-bar b { background: rgba(255,255,255,.16); }
-  .card.dark .card-info p { color: #a6b0cc; }
-  .card.dark .card-info .kicker { color: #7f8cb0; }
-  .card.dark .card-info .tag { background: rgba(255,255,255,.1); color: #dfe6ff; }
-  .mock-watch { flex: 0 0 40%; display: flex; align-items: center; justify-content: center; position: relative; }
   .watch-face {
-    width: 72%; aspect-ratio: 1; border-radius: 50%;
-    background: radial-gradient(circle at 34% 30%, #3a4a7d 0%, #0d1530 58%, #060b1c 100%);
-    border: 2px solid #c7a15b; box-shadow: inset 0 0 0 7px #101a38, 0 20px 36px -18px rgba(0,0,0,.7);
-    position: relative;
+    position: absolute; left: 56%; top: 46%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; border: 2px solid #c9a45c;
+    background: radial-gradient(circle at 36% 30%, #48566f 0%, #121a2b 60%, #070b15 100%);
+    box-shadow: inset 0 0 0 8px #10192f, 0 26px 36px -16px rgba(0,0,0,.8);
   }
-  .watch-face::before, .watch-face::after {
-    content: ''; position: absolute; left: 50%; top: 50%; background: #e9d9b6; transform-origin: bottom center;
+  .watch-face::before, .watch-face::after { content: ''; position: absolute; left: 50%; top: 50%; background: #ecdcb8; transform-origin: bottom center; }
+  .watch-face::before { width: 2px; height: 30%; transform: translate(-50%,-100%) rotate(40deg); }
+  .watch-face::after { width: 2px; height: 21%; transform: translate(-50%,-100%) rotate(-68deg); opacity: .7; }
+  .p1 .watch-caption {
+    position: absolute; right: 6%; bottom: 8%; color: #fff; font-family: 'Funnel Display', sans-serif;
+    font-size: clamp(10px, 1.05vw, 15px); letter-spacing: .08em;
   }
-  .watch-face::before { width: 2px; height: 28%; transform: translate(-50%, -100%) rotate(38deg); border-radius: 2px; }
-  .watch-face::after { width: 2px; height: 20%; transform: translate(-50%, -100%) rotate(-72deg); border-radius: 2px; opacity: .7; }
-  .watch-strap { position: absolute; width: 26%; height: 122%; background: linear-gradient(90deg, #1a2549, #2b3966, #1a2549); border-radius: 10px; z-index: -1; }
+  .p1 .phone .screen { background: linear-gradient(180deg, #e9ebee, #cfd4da); }
+  .p1 .phone .screen::before {
+    content: ''; position: absolute; left: 50%; top: 42%; width: 62%; aspect-ratio: 1; transform: translate(-50%,-50%);
+    border-radius: 50%; border: 1.5px solid #b79a58;
+    background: radial-gradient(circle at 36% 30%, #48566f, #0d1424 65%);
+  }
 
-  .dots-bg { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .35;
-    background-image: radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.2px); background-size: 16px 16px;
-    transition: opacity .4s; }
-  .stage.on-light .dots-bg { opacity: .5; background-image: radial-gradient(rgba(47,91,255,.32) 1px, transparent 1.2px); }
+  /* p2 mock: respawwwn */
+  .p2 .browser-body { background: #2b1360; }
+  .p2 .browser-bar { background: #f7f5fc; }
+  .resp-grid { position: absolute; inset: 0; padding: 6% 5%; display: flex; flex-direction: column; gap: 6%; }
+  .resp-title { color: #fff; font-family: 'Funnel Display', sans-serif; font-weight: 600; font-size: clamp(14px, 1.8vw, 26px); letter-spacing: .02em; }
+  .resp-cards { display: flex; gap: 4%; flex: 1; }
+  .resp-card { flex: 1; border-radius: 8px; background: linear-gradient(160deg, #5b3fa8, #24104f); position: relative; overflow: hidden; }
+  .resp-card::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 14%; height: 42%; border-radius: 6px; background: radial-gradient(60% 80% at 50% 50%, #c9b2ff, #6a4bb8 70%, transparent); opacity: .7; }
+  .resp-card.small { flex: .55; background: linear-gradient(160deg, #7a5cc4, #35206a); }
+  .p2 .phone .screen { background: linear-gradient(180deg, #3d1c86, #1b0a45); }
+  .p2 .phone .screen::before {
+    content: ''; position: absolute; left: 10%; right: 10%; top: 14%; height: 30%; border-radius: 8px;
+    background: radial-gradient(70% 90% at 50% 50%, #c9b2ff, #5b3fa8 70%, transparent);
+  }
+  .p2 .phone .screen::after {
+    content: ''; position: absolute; left: 10%; right: 10%; top: 52%; height: 6px; border-radius: 4px;
+    background: #d9ccff; box-shadow: 0 14px 0 #8f76d6, 0 28px 0 #6a4bb8;
+  }
+
+  /* ---------- guide character ---------- */
+  .guide {
+    position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none;
+    will-change: transform, width;
+  }
+  .guide canvas {
+    position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block;
+    image-rendering: pixelated;
+  }
+  .guide.flip canvas { transform: scaleX(-1); }
+
+  .bubble {
+    position: absolute; width: max-content; max-width: 270px;
+    background: #fbfbf8; color: #141a2e; font-family: 'Space Grotesk', sans-serif; font-size: 14px;
+    line-height: 1.45; padding: 13px 17px; border-radius: 16px;
+    box-shadow: 0 16px 34px -16px rgba(10, 20, 70, .4);
+    transition: opacity .3s, left .45s cubic-bezier(.2,.7,.2,1), bottom .45s cubic-bezier(.2,.7,.2,1);
+    z-index: 5;
+  }
+  .bubble b { color: #2660e6; font-weight: 600; }
+  .bubble::after {
+    content: ''; position: absolute; bottom: -7px; left: 50%; margin-left: -8px;
+    border: 8px solid transparent; border-top-color: #fbfbf8; border-bottom: 0;
+  }
+  .guide.state-0 .bubble { left: 44%; bottom: 86%; transform: translateX(-50%); }
+  .guide.state-1 .bubble, .guide.state-2 .bubble { left: 4%; bottom: 84%; transform: none; }
+  .guide.state-2 .bubble::after { left: 30%; }
+  .guide.state-3 .bubble { opacity: 0; }
+  .bubble.flip { animation: bubbleIn .35s ease both; }
 
   @keyframes bob {
-    0%, 100% { transform: translateY(0) rotate(-1deg); }
-    50% { transform: translateY(-9px) rotate(1.2deg); }
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
   }
   @keyframes bubbleIn {
-    from { opacity: 0; transform: translateY(6px) scale(.96); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translateY(6px) scale(.97); }
+    to { opacity: 1; }
   }
   @keyframes drip {
     0%, 100% { transform: scaleY(.45); opacity: .4; }
     50% { transform: scaleY(1); opacity: 1; }
   }
-
   @media (max-width: 860px) {
-    .headline { top: 34%; }
-    .cards { left: 5vw; width: 90vw; height: 46vh; top: 56%; }
+    .headline { top: 36%; }
+    .headline h1 { font-size: clamp(46px, 13vw, 90px); }
+    .about { padding: 12vh 6vw 0 6vw; }
     .bubble { display: none; }
-    .scroll-tip { bottom: 58px; }
+    .mock-wrap { height: 42vh; }
+    .phone { width: 22%; }
   }
 </style>
 </head>
 <body>
   <a class="demo-chip" href="./index.html">← 返回 4 个 Demo</a>
 
-  <div class="scroll-wrap" id="wrap">
-    <div class="stage" id="stage">
-      <div class="dots-bg"></div>
-
-      <header class="nav">
-        <div class="who">Sebastien Graf<small>Frontend developer</small></div>
-        <a class="touch" href="#">Get in touch <span>↓</span></a>
-      </header>
-
-      <div class="headline" id="headline">
-        <h1>I build<br>websites that<br>move.</h1>
-      </div>
-
-      <div class="char-holder" id="charHolder">
-        <canvas id="char" width="760" height="886"></canvas>
-        <div class="bubble" id="bubble">Hi, I'm Seb. Scroll down and I'll show you around.</div>
-      </div>
-
-      <div class="cards" id="cards">
-        <article class="card" data-i="0">
-          <div class="card-bar"><b></b><b></b><b></b><span>studionord.no / booking</span></div>
-          <div class="card-body">
-            <div class="mock-phone">
-              <div class="screen">
-                <div class="top"><small>Studio Nord</small><strong>Book a session</strong></div>
-                <div class="rows">
-                  <div class="row w80"></div>
-                  <div class="row w60"></div>
-                  <div class="slot"><i class="on"></i><i></i><i></i></div>
-                  <div class="row w60"></div>
-                  <div class="btn"></div>
-                </div>
-              </div>
-            </div>
-            <div class="card-info">
-              <span class="kicker">Project 01</span>
-              <h3>Studio Nord —<br>booking flow</h3>
-              <p>A three-step booking screen that feels like a conversation, not a form.</p>
-              <span class="tag">React · Motion</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" data-i="1">
-          <div class="card-bar"><b></b><b></b><b></b><span>lumen.design / system</span></div>
-          <div class="card-body">
-            <div class="mock-system">
-              <div class="swatches"><i></i><i></i><i></i><i></i></div>
-              <div class="type-spec"><strong>Aa</strong><span>Fredoka 600 · 46/44</span></div>
-              <div class="bars"><i></i><i></i><i></i></div>
-            </div>
-            <div class="card-info">
-              <span class="kicker">Project 02</span>
-              <h3>Lumen —<br>design system</h3>
-              <p>A tiny set of tokens and components that keeps every page in the same voice.</p>
-              <span class="tag">Tokens · Docs</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card dark" data-i="2">
-          <div class="card-bar"><b></b><b></b><b></b><span>jaeger-lecoultre / editorial</span></div>
-          <div class="card-body">
-            <div class="mock-watch">
-              <div class="watch-strap"></div>
-              <div class="watch-face"></div>
-            </div>
-            <div class="card-info">
-              <span class="kicker">Project 03</span>
-              <h3>Jaeger-LeCoultre —<br>watch editorial</h3>
-              <p>A slow, cinematic scroll for a watch that deserves to be looked at closely.</p>
-              <span class="tag">Editorial · WebGL</span>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="scroll-tip" id="scrollTip">Scroll — I'll show you around <i></i></div>
+  <section class="hero" id="s0">
+    <div class="grid-bg"></div>
+    <header class="nav">
+      <div class="who">Sebastien Graf<small>Frontend developer</small></div>
+      <a class="touch" href="#">Get in touch <span>↓</span></a>
+    </header>
+    <div class="headline">
+      <h1>I build<br>websites that<br>move.</h1>
     </div>
+    <div class="scroll-tip">Scroll — I'll show you around <i></i></div>
+  </section>
+
+  <section class="about" id="s1">
+    <div class="grid-bg"></div>
+    <p>I'm a full-stack developer with a focus on frontend, based in Lausanne, Switzerland, currently at Liip. For four years I've built fast, accessible websites, and I care most about <em>thoughtful motion</em> and interaction design.</p>
+  </section>
+
+  <section class="project p1" id="s2">
+    <div class="proj-head">
+      <h2>Jaeger-LeCoultre</h2>
+      <a class="view-pill" href="#">View project <span>→</span></a>
+    </div>
+    <div class="mock-wrap">
+      <div class="browser">
+        <div class="browser-bar"><b></b><b></b><b></b><span>jaeger-lecoultre.com</span></div>
+        <div class="browser-body">
+          <div class="watch-hero"></div>
+          <div class="watch-face"></div>
+          <div class="watch-caption">MASTER CONTROL CHRONOMETRE</div>
+        </div>
+      </div>
+      <div class="phone"><div class="screen"></div></div>
+    </div>
+  </section>
+
+  <section class="project p2" id="s3">
+    <div class="proj-head">
+      <h2>Respawwwn</h2>
+      <a class="view-pill" href="#">View project <span>→</span></a>
+    </div>
+    <div class="mock-wrap">
+      <div class="browser">
+        <div class="browser-bar"><b></b><b></b><b></b><span>respawwwn.com</span></div>
+        <div class="browser-body">
+          <div class="resp-grid">
+            <div class="resp-title">SPOTLIGHTS</div>
+            <div class="resp-cards">
+              <div class="resp-card"></div>
+              <div class="resp-card"></div>
+              <div class="resp-card small"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone"><div class="screen"></div></div>
+    </div>
+  </section>
+
+  <div class="guide state-0" id="guide">
+    <canvas id="mascot" aria-hidden="true"></canvas>
+    <div class="bubble" id="bubble">Hi, I'm <b>Seb</b>. Scroll down and I'll show you around.</div>
   </div>
 
-<script>
-  const wrap = document.getElementById('wrap');
-  const stage = document.getElementById('stage');
-  const headline = document.getElementById('headline');
-  const charHolder = document.getElementById('charHolder');
+<script type="module">
+  import * as THREE from './assets/vendor/three.module.min.js';
+
+  const guide = document.getElementById('guide');
   const bubble = document.getElementById('bubble');
-  const scrollTip = document.getElementById('scrollTip');
-  const cardEls = [...document.querySelectorAll('.card')];
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
 
-  let W = innerWidth, H = innerHeight;
-  let progress = 0;
+  /* ---------- 3D mascot: low-res render + Bayer 4x4 dither ---------- */
+  const MW = 220, MH = 250;
+  let mascotReady = false;
+  let poseTarget = 0;          // 0 = wave, 1 = point
+  let armR, armL, head, mascotGroup, eyeMeshes = [];
+  let renderer, scene, camera, rt, postScene, postCamera;
 
-  /* ---------- halftone character ---------- */
-  const charCanvas = document.getElementById('char');
-  const img = new Image();
-  img.src = './assets/sebg_char.png';
-  img.onload = () => {
-    const CW = 760, CH = Math.round(CW * img.height / img.width);
-    charCanvas.width = CW; charCanvas.height = CH;
-    const off = document.createElement('canvas'); off.width = CW; off.height = CH;
-    const o = off.getContext('2d');
-    o.drawImage(img, 0, 0, CW, CH);
-    const data = o.getImageData(0, 0, CW, CH).data;
-    const c = charCanvas.getContext('2d');
-    c.clearRect(0, 0, CW, CH);
-    const step = 7;
-    c.fillStyle = '#18235c';
-    for (let y = 0; y < CH; y += step) {
-      for (let x = 0; x < CW; x += step) {
-        const i = (y * CW + x) * 4;
-        const a = data[i + 3] / 255;
-        if (a < 0.35) continue;
-        const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-        const rad = (0.26 + 0.62 * (1 - lum)) * step * 0.68;
-        c.beginPath();
-        c.arc(x + step / 2, y + step / 2, rad, 0, Math.PI * 2);
-        c.fill();
-      }
+  function initMascot() {
+    const canvas = document.getElementById('mascot');
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(1);
+    renderer.setSize(MW, MH, false);
+    renderer.setClearColor(0x000000, 0);
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(32, MW / MH, 0.1, 50);
+    camera.position.set(0, 2.05, 9.0);
+    camera.lookAt(0, 1.82, 0);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x5a6470, 1.4));
+    const key = new THREE.DirectionalLight(0xffffff, 2.7);
+    key.position.set(2.5, 5, 6);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.9);
+    rim.position.set(-4, 2, -3);
+    scene.add(rim);
+
+    const mat = (c, r = 0.88) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+    const skin = mat(0xf3cdb2), skinDark = mat(0xd9a383), cap = mat(0xa4a9b0);
+    const headphone = mat(0x868b93), sweater = mat(0x86a4c2);
+    const dark = mat(0x17171c), hair = mat(0x4b3628);
+
+    mascotGroup = new THREE.Group();
+    scene.add(mascotGroup);
+    mascotGroup.position.y = -0.05;
+
+    // torso + collar + neck
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), sweater);
+    torso.scale.set(1.06, 1.10, 0.72); torso.position.set(0, 0.92, 0);
+    mascotGroup.add(torso);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.075, 10, 24), sweater);
+    collar.rotation.x = Math.PI / 2; collar.position.set(0, 1.80, 0.02);
+    mascotGroup.add(collar);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.35, 0.34, 20), skin);
+    neck.position.set(0, 2.02, 0);
+    mascotGroup.add(neck);
+
+    // head
+    head = new THREE.Group(); head.position.set(0, 2.56, 0); mascotGroup.add(head);
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.78, 36, 28), skin);
+    skull.scale.set(1, 1.03, 0.96); head.add(skull);
+    for (const sx of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), skin);
+      ear.position.set(sx * 0.75, -0.03, 0); ear.scale.set(0.6, 1, 0.8); head.add(ear);
     }
-  };
+    // hair
+    const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.805, 28, 20), hair);
+    hairBack.scale.set(1.01, 0.95, 0.98); hairBack.position.set(0, 0.09, -0.06); head.add(hairBack);
+    const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), hair);
+    tuft.scale.set(1.5, 0.48, 0.7); tuft.position.set(0.06, 0.58, 0.5); head.add(tuft);
 
+    // eyes, brows, nose, smile
+    for (const sx of [-1, 1]) {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), dark);
+      eye.position.set(sx * 0.28, 0.12, 0.70); eye.scale.set(0.9, 1.15, 0.55);
+      head.add(eye); eyeMeshes.push(eye);
+      const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.2, 4, 8), hair);
+      brow.rotation.z = Math.PI / 2 + sx * 0.16; brow.position.set(sx * 0.28, 0.36, 0.70);
+      head.add(brow);
+    }
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), skinDark);
+    nose.position.set(0, -0.06, 0.8); nose.scale.set(0.9, 1, 0.8); head.add(nose);
+    const smile = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.052, 10, 24, Math.PI), dark);
+    smile.position.set(0, -0.2, 0.67); smile.rotation.z = Math.PI; smile.rotation.x = -0.25; head.add(smile);
+
+    // flat cap: dome + brim + button
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.84, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2), cap);
+    dome.scale.set(1.02, 0.6, 1.0); dome.position.set(0, 0.34, -0.02); head.add(dome);
+    const brim = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 12), cap);
+    brim.scale.set(1.25, 0.14, 0.85); brim.position.set(0, 0.36, 0.56); brim.rotation.x = 0.12; head.add(brim);
+    const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), cap);
+    capBtn.position.set(0, 0.85, 0); head.add(capBtn);
+
+    // headphones
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.075, 12, 40, Math.PI), headphone);
+    band.position.set(0, 0.12, 0); band.scale.set(1.02, 1.0, 0.9); head.add(band);
+    for (const sx of [-1, 1]) {
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.17, 22), headphone);
+      cup.rotation.z = Math.PI / 2; cup.position.set(sx * 0.86, -0.05, 0); head.add(cup);
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.19, 22), dark);
+      pad.rotation.z = Math.PI / 2; pad.position.set(sx * 0.8, -0.05, 0); head.add(pad);
+    }
+
+    // arms
+    const makeArm = (sx) => {
+      const pivot = new THREE.Group();
+      pivot.position.set(sx * 0.9, 1.58, 0.02);
+      const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.5, 8, 16), sweater);
+      sleeve.position.y = -0.42; pivot.add(sleeve);
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 16), skin);
+      hand.position.y = -0.86; pivot.add(hand);
+      const finger = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.2, 6, 10), skin);
+      finger.position.set(0, -1.1, 0.04); pivot.add(finger);
+      mascotGroup.add(pivot);
+      return pivot;
+    };
+    armR = makeArm(1); armL = makeArm(-1);
+    armL.rotation.z = -0.22;
+    armR.rotation.z = 2.42;
+
+    // low-res scene target + fullscreen Bayer dither pass
+    rt = new THREE.WebGLRenderTarget(MW, MH, { depthBuffer: true, samples: 0 });
+    postScene = new THREE.Scene();
+    postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const postMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uScene: { value: rt.texture },
+        uInk: { value: new THREE.Color('#0b1020') },
+        uPaper: { value: new THREE.Color('#f4f0e6') },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+      `,
+      fragmentShader: `
+        uniform sampler2D uScene;
+        uniform vec3 uInk;
+        uniform vec3 uPaper;
+        varying vec2 vUv;
+        float bayer2(vec2 a) { a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
+        float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+        void main() {
+          vec4 c = texture2D(uScene, vUv);
+          if (c.a < 0.5) discard;
+          float light = clamp(pow(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)), 1.0 / 2.4) * 1.32, 0.0, 1.0);
+          gl_FragColor = vec4(light > bayer4(gl_FragCoord.xy) ? uPaper : uInk, 1.0);
+        }
+      `,
+      depthTest: false, depthWrite: false,
+    });
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat);
+    quad.frustumCulled = false;
+    postScene.add(quad);
+
+    mascotReady = true;
+    requestAnimationFrame(animateMascot);
+  }
+
+  function animateMascot(now) {
+    const t = now / 1000;
+    let zR, xR, yaw;
+    if (poseTarget === 0) {
+      zR = 2.42 + Math.sin(t * 6.4) * 0.26; xR = -0.1;
+      yaw = -0.10 + Math.sin(t * 0.8) * 0.03;
+    } else {
+      zR = Math.PI / 2 - 0.06 + Math.sin(t * 1.2) * 0.04; xR = -0.05;
+      yaw = 0.13 + Math.sin(t * 0.7) * 0.03;
+    }
+    armR.rotation.z += (zR - armR.rotation.z) * 0.12;
+    armR.rotation.x += (xR - armR.rotation.x) * 0.1;
+    armL.rotation.z += (-0.22 - armL.rotation.z) * 0.1;
+    mascotGroup.rotation.y += (yaw - mascotGroup.rotation.y) * 0.08;
+    mascotGroup.position.y = -0.05 + Math.sin(t * 1.5) * 0.045;
+    head.rotation.z = Math.sin(t * 1.1) * 0.03;
+    head.rotation.x = Math.sin(t * 0.9) * 0.02;
+
+    const blink = (t % 4.2) > 4.05 ? 0.15 : 1;
+    for (const eye of eyeMeshes) {
+      eye.scale.y += ((1.15 * blink) - eye.scale.y) * 0.4;
+    }
+
+    renderer.setRenderTarget(rt);
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    renderer.render(postScene, postCamera);
+    requestAnimationFrame(animateMascot);
+  }
+
+  try { initMascot(); } catch (err) { console.warn('mascot disabled:', err); }
+
+  /* ---------- scroll-follow choreography ---------- */
   const bubbles = [
-    "Hi, I'm Seb. Scroll down and I'll show you around.",
-    "Here's a booking flow I built for a local studio.",
-    "This one ships with a tiny design system inside.",
-    "And that's the tour — let's build yours.",
+    "Hi, I'm <b>Seb</b>. Scroll down and I'll show you around.",
+    "Oh hi, you're back. Want the tour again?",
+    "It comes in a lot of languages, even ones that read right to left.",
+    "",
   ];
-  let bubbleIdx = -1;
+  let bubbleIdx = null;
   function setBubble(i) {
     if (i === bubbleIdx) return;
     bubbleIdx = i;
-    bubble.textContent = bubbles[i];
-    bubble.classList.remove('flip');
-    void bubble.offsetWidth;
-    bubble.classList.add('flip');
+    if (i < 0) { bubble.classList.remove('flip'); bubble.style.opacity = 0; return; }
+    bubble.style.opacity = 1;
+    bubble.innerHTML = bubbles[i];
+    bubble.classList.remove('flip'); void bubble.offsetWidth; bubble.classList.add('flip');
   }
 
-  function layoutCharacter(p) {
-    const m = smooth(0.06, 0.36, p);
-    const w = Math.min(lerp(W * 0.40, W * 0.28, m), 470);
-    const h = w * (867 / 744);
-    const x = lerp(W - w - W * 0.035, W * 0.04, m);
-    const lift = Math.sin(m * Math.PI) * 26;
-    const y = H - h + lerp(H * 0.07, H * 0.035, m) - lift;
-    charHolder.style.width = w + 'px';
-    charHolder.style.transform = `translate(${x}px, ${y}px)`;
-    charHolder.classList.toggle('presenting', m > 0.55);
+  let W = innerWidth, H = innerHeight;
+  // per-section character layout: [anchor, widthFraction, bottomFraction, pose, flipped]
+  // anchor: 'r' = pinned right, 'l' = pinned left
+  const layouts = [
+    ['r', 0.36, -0.03, 0, false],  // hero
+    ['l', 0.24, -0.03, 1, false],  // about
+    ['l', 0.25, -0.03, 1, false],  // p1
+    ['r', 0.25, -0.03, 1, true],   // p2
+  ];
+  const ASPECT = 250 / 220;
+
+  function layout(s) {
+    const i = Math.min(layouts.length - 2, Math.floor(s));
+    const f = smooth(0, 0.85, clamp(s - i));
+    const A = layouts[i], B = layouts[i + 1];
+    const width = lerp(A[1], B[1], f) * W;
+    const widthClamped = Math.min(width, 560);
+    const height = widthClamped * ASPECT;
+    const xa = A[0] === 'l' ? W * 0.035 : W - widthClamped - W * 0.04;
+    const xb = B[0] === 'l' ? W * 0.035 : W - widthClamped - W * 0.04;
+    const x = lerp(xa, xb, f);
+    const bottom = lerp(A[2], B[2], f) * H;
+    const y = H - height - bottom;
+    guide.style.width = widthClamped + 'px';
+    guide.style.height = height + 'px';
+    guide.style.transform = `translate(${x}px, ${y}px)`;
+
+    const pose = f > 0.5 ? B[3] : A[3];
+    const flipped = f > 0.5 ? B[4] : A[4];
+    poseTarget = pose;
+    guide.classList.toggle('flip', flipped);
+
+    const state = Math.round(s);
+    const clampedState = Math.min(3, Math.max(0, state));
+    guide.classList.remove('state-0', 'state-1', 'state-2', 'state-3');
+    guide.classList.add('state-' + clampedState);
+    setBubble(clampedState === 3 ? -1 : clampedState);
   }
 
   function onScroll() {
-    const max = wrap.offsetHeight - innerHeight;
-    progress = clamp(scrollY / max);
-    const p = progress;
-
-    // background: blue → light
-    const s = smooth(0.06, 0.30, p);
-    const r = Math.round(lerp(47, 239, s));
-    const g = Math.round(lerp(91, 242, s));
-    const b = Math.round(lerp(255, 247, s));
-    stage.style.setProperty('--bg', `rgb(${r}, ${g}, ${b})`);
-    stage.classList.toggle('on-light', s > 0.5);
-
-    // headline leaves as the presenter takes over
-    const h = smooth(0.02, 0.22, p);
-    headline.style.opacity = 1 - h;
-    headline.style.transform = `translateY(calc(-50% - ${h * 70}px))`;
-    scrollTip.style.opacity = 1 - smooth(0.02, 0.16, p);
-
-    layoutCharacter(p);
-
-    // cards slide in one by one
-    cardEls.forEach((card, i) => {
-      const start = 0.32 + i * 0.17;
-      const local = smooth(start, start + 0.15, p);
-      card.style.opacity = local;
-      card.style.transform = `translateX(${(1 - local) * 72}vw) rotate(${(1 - local) * 7}deg)`;
-      card.style.zIndex = i + 1;
-    });
-
-    setBubble(p < 0.34 ? 0 : p < 0.62 ? 1 : p < 0.88 ? 2 : 3);
+    const s = clamp(scrollY / H, 0, 3);
+    layout(s);
   }
-
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { W = innerWidth; H = innerHeight; onScroll(); });
   onScroll();
