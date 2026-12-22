@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pear — Curtain Reveal Demo</title>
+<link rel="stylesheet" href="./fonts/local-fonts.css">
+<style>
+  :root {
+    --blue: #025fa8;
+    --blue-deep: #02579b;
+    --ink: #0b0d10;
+    --cream: #f1ecdf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--blue); }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #eaf3fa; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .demo-chip {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 999; font-size: 11.5px; letter-spacing: .04em;
+    background: rgba(11,13,16,.62); color: #fff; padding: 7px 15px;
+    border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.14); transition: background .3s;
+  }
+  .demo-chip:hover { background: rgba(11,13,16,.88); }
+
+  .scroll-wrap { height: 320vh; position: relative; }
+  .stage {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background: var(--blue);
+  }
+  .screen { position: absolute; inset: 0; overflow: hidden; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    z-index: 2; background: var(--blue);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 5vw;
+    transition: opacity .15s linear;
+  }
+  .hero-head {
+    position: absolute; top: 0; left: 0; right: 0; padding: 26px 5vw;
+    display: flex; align-items: center; justify-content: space-between; z-index: 6;
+    animation: rise 1s .1s both;
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 36px; line-height: 1; letter-spacing: .01em; color: #f4f9fd; }
+  .hero-nav { display: flex; align-items: center; gap: 30px; font-size: 12px; letter-spacing: .04em; color: #cfe3f3; }
+  .hero-nav a:not(.pill):hover { color: #fff; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
+    padding: 9px 16px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+    transition: background .3s, color .3s;
+  }
+  .pill:hover { background: #fff; color: var(--blue); }
+
+  .hero-copy { width: min(46vw, 660px); position: relative; z-index: 6; }
+  .hero-copy h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: clamp(56px, 7.4vw, 122px); line-height: .93; letter-spacing: -.025em;
+    color: #f7fbfe; margin-bottom: 30px; animation: rise 1.1s .25s both;
+  }
+  .hero-copy p {
+    font-size: 15px; line-height: 1.65; color: #c3ddf1; margin-bottom: 32px;
+    animation: rise 1.1s .4s both;
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--ink); color: #fff; font-size: 11px; letter-spacing: .16em;
+    padding: 14px 24px; border-radius: 999px;
+    animation: rise 1.1s .55s both; transition: transform .3s, background .3s;
+  }
+  .cta:hover { transform: translateY(-2px); background: #171a1f; }
+  .hero-foot {
+    position: absolute; left: 5vw; right: 5vw; bottom: 26px; z-index: 6;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+    font-size: 10px; letter-spacing: .05em; line-height: 1.65; color: #a9cde9;
+    animation: rise 1s .7s both;
+  }
+  .hero-foot .cols { display: flex; gap: 34px; }
+  .hero-foot .cols span { display: block; max-width: 150px; }
+  .scroll-hint { display: inline-flex; align-items: center; gap: 8px; letter-spacing: .14em; text-transform: uppercase; }
+  .scroll-hint i {
+    width: 1px; height: 26px; background: linear-gradient(#a9cde9, transparent); display: inline-block;
+    animation: drip 2.2s ease-in-out infinite;
+  }
+
+  /* painting + curtains */
+  .art {
+    position: absolute; top: 0; right: 0; width: 54vw; height: 100%;
+    overflow: hidden; z-index: 1;
+  }
+  .sky {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 42% at 24% 22%, rgba(255,255,255,.32), transparent 70%),
+      radial-gradient(48% 30% at 76% 12%, rgba(255,255,255,.22), transparent 72%),
+      radial-gradient(70% 40% at 58% 78%, rgba(255,255,255,.12), transparent 70%),
+      linear-gradient(180deg, #4ea3de 0%, #1c7ec6 46%, #025fa8 100%);
+  }
+  .art::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--blue) 0%, rgba(2,95,168,.55) 12%, transparent 36%);
+    pointer-events: none; z-index: 4;
+  }
+  .figure {
+    position: absolute; left: 50%; bottom: -2%; height: 92%;
+    transform: translateX(calc(-50% + 110px)) scale(1.05);
+    opacity: 0;
+    filter: drop-shadow(0 24px 26px rgba(0, 18, 36, .4));
+    transition: transform 1.7s cubic-bezier(.16,.84,.24,1), opacity 1.3s .15s;
+    z-index: 2;
+  }
+  .curtain {
+    position: absolute; top: 0; bottom: 0; width: 56%; z-index: 3;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.18), transparent 22%, transparent 76%, rgba(0,0,0,.22)),
+      repeating-linear-gradient(90deg,
+        #3c4046 0px, #666b72 16px, #8e9399 30px, #6d7278 44px, #474b51 58px, #7b8087 72px, #3c4046 86px);
+    background-size: auto, 86px 100%;
+    box-shadow: inset 0 0 60px rgba(0,0,0,.42);
+    transition: transform 1.9s cubic-bezier(.76,0,.24,1);
+    will-change: transform;
+  }
+  .curtain-l { left: 0; box-shadow: 10px 0 30px rgba(0,0,0,.3), inset -30px 0 50px rgba(0,0,0,.35); }
+  .curtain-r { right: 0; box-shadow: -10px 0 30px rgba(0,0,0,.3), inset 30px 0 50px rgba(0,0,0,.35); }
+  body.loaded .curtain-l { transform: translateX(-86%); }
+  body.loaded .curtain-r { transform: translateX(86%); }
+  body.loaded .figure { transform: translateX(-50%) scale(1); opacity: 1; }
+
+  /* ---------- SECOND SCREEN ---------- */
+  .next {
+    z-index: 1; opacity: 0; background: var(--cream); color: #14161a;
+    display: flex; align-items: center; padding: 0 6vw; gap: 5vw;
+    transition: opacity .01s linear;
+  }
+  .stage.swapped .hero { opacity: 0; pointer-events: none; }
+  .stage.swapped .next { opacity: 1; }
+  .next-copy { flex: 1; max-width: 680px; }
+  .next-eyebrow {
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8b8578;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 26px;
+  }
+  .next-eyebrow::before { content: ''; width: 30px; height: 1px; background: #8b8578; }
+  .next h2 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: clamp(52px, 6.8vw, 112px); line-height: .94; letter-spacing: -.025em; margin-bottom: 28px;
+  }
+  .next h2 em { font-style: italic; color: var(--blue); }
+  .next p { font-size: 15px; line-height: 1.75; color: #5f5b52; max-width: 430px; margin-bottom: 34px; }
+  .next .cta { background: var(--blue); animation: none; }
+  .next .cta:hover { background: var(--blue-deep); }
+  .next-art {
+    flex: 0 0 34vw; height: 78vh; position: relative; display: flex; align-items: flex-end; justify-content: center;
+  }
+  .next-art .disc {
+    position: absolute; width: 76%; aspect-ratio: 1; border-radius: 50%;
+    background: linear-gradient(180deg, #6bb6e8, var(--blue));
+    bottom: 4%; left: 50%; transform: translateX(-50%);
+  }
+  .next-art img { position: relative; height: 100%; filter: drop-shadow(0 22px 26px rgba(20,22,26,.25)); }
+  .next-art .frame {
+    position: absolute; inset: -2% -3% 4% -3%; border: 1px solid rgba(20,22,26,.14); pointer-events: none;
+  }
+
+  /* ---------- WIPE CURTAIN ---------- */
+  .wipe { position: absolute; inset: 0; z-index: 20; display: flex; pointer-events: none; overflow: hidden; }
+  .wipe-panel {
+    width: 50.5%; height: 100%; will-change: transform;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.28), transparent 18%, transparent 80%, rgba(0,0,0,.32)),
+      repeating-linear-gradient(90deg,
+        #383c42 0px, #60656c 18px, #8b9096 34px, #666b71 50px, #42464c 66px, #767b82 82px, #383c42 98px);
+    background-size: auto, 98px 100%;
+  }
+  .wipe-panel.l { transform: translateX(-101%); box-shadow: 12px 0 34px rgba(0,0,0,.35); }
+  .wipe-panel.r { transform: translateX(101%); box-shadow: -12px 0 34px rgba(0,0,0,.35); }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drip {
+    0%, 100% { transform: scaleY(.5); opacity: .4; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  @media (max-width: 860px) {
+    .hero-copy { width: 88vw; }
+    .art { width: 100vw; opacity: .62; }
+    .art::after { background: linear-gradient(90deg, var(--blue) 0%, rgba(2,95,168,.72) 46%, rgba(2,95,168,.3) 100%); }
+    .hero-nav a:not(.pill) { display: none; }
+    .hero-foot .cols { display: none; }
+    .next { flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 70px; }
+    .next-art { display: none; }
+  }
+</style>
+</head>
+<body>
+  <a class="demo-chip" href="./index.html">← 返回 4 个 Demo</a>
+
+  <div class="scroll-wrap" id="wrap">
+    <div class="stage" id="stage">
+
+      <!-- Hero -->
+      <section class="screen hero" id="hero">
+        <header class="hero-head">
+          <a class="logo" href="#">Pear</a>
+          <nav class="hero-nav">
+            <a href="#">Work</a>
+            <a href="#">Studio</a>
+            <a href="#">Journal</a>
+            <a class="pill" href="#">Get in touch ↗</a>
+          </nav>
+        </header>
+
+        <div class="hero-copy">
+          <h1>Pear makes<br>you appear.</h1>
+          <p>Not an agency on the clock,<br>a partner in the upside.</p>
+          <a class="cta" href="#">INVEST YOURSELF <span>→</span></a>
+        </div>
+
+        <div class="hero-foot">
+          <div class="cols">
+            <span>A creative partner for founders who want to be seen.</span>
+            <span>We help ambitious teams look as good as they think.</span>
+            <span>Brand, web &amp; motion — one studio, one room.</span>
+          </div>
+          <span class="scroll-hint">Scroll <i></i></span>
+        </div>
+
+        <div class="art">
+          <div class="sky"></div>
+          <img class="figure" src="./assets/pear_figure.png" alt="Classical oil painting figure">
+          <div class="curtain curtain-l"></div>
+          <div class="curtain curtain-r"></div>
+        </div>
+      </section>
+
+      <!-- Second screen -->
+      <section class="screen next" id="next">
+        <div class="next-copy">
+          <div class="next-eyebrow">The upside</div>
+          <h2>A partner in<br>the <em>upside.</em></h2>
+          <p>We step into the frame with you — strategy, identity and a site that makes you appear exactly as you intend to.</p>
+          <a class="cta" href="#">START A PROJECT <span>→</span></a>
+        </div>
+        <div class="next-art">
+          <div class="disc"></div>
+          <img src="./assets/pear_figure.png" alt="">
+          <div class="frame"></div>
+        </div>
+      </section>
+
+      <!-- Scroll-driven curtain wipe -->
+      <div class="wipe" aria-hidden="true">
+        <div class="wipe-panel l" id="wipeL"></div>
+        <div class="wipe-panel r" id="wipeR"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const wrap  = document.getElementById('wrap');
+  const stage = document.getElementById('stage');
+  const wipeL = document.getElementById('wipeL');
+  const wipeR = document.getElementById('wipeR');
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  function update() {
+    const max = wrap.offsetHeight - innerHeight;
+    const p = clamp(scrollY / max);
+
+    // 0.12 → 0.46 : curtains sweep in and cover the hero
+    // 0.54 → 0.86 : curtains part again to reveal the next screen
+    let l = 0, r = 0;
+    if (p < 0.5) {
+      const c = smooth(0.12, 0.46, p);
+      l = -101 + 101 * c;
+      r = 101 - 101 * c;
+    } else {
+      const o = smooth(0.54, 0.86, p);
+      l = -101 * o;
+      r = 101 * o;
+    }
+    wipeL.style.transform = `translateX(${l}%)`;
+    wipeR.style.transform = `translateX(${r}%)`;
+    stage.classList.toggle('swapped', p > 0.48);
+  }
+
+  let raf = 0;
+  addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; update(); });
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  addEventListener('load', () => {
+    setTimeout(() => document.body.classList.add('loaded'), 420);
+  });
+</script>
+</body>
+</html>

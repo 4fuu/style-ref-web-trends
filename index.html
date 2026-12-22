@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 审美趋势 · 四个网页设计复刻</title>
+<link rel="stylesheet" href="./fonts/local-fonts.css">
+<style>
+  :root {
+    --ink: #14161a;
+    --muted: #6d6f75;
+    --paper: #f2efe9;
+    --blue: #025fa8;
+    --sky: #2f5bff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    padding: clamp(28px, 5vw, 72px);
+    -webkit-font-smoothing: antialiased;
+  }
+  header { max-width: 1240px; margin: 0 auto clamp(28px, 4vw, 56px); }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); display: flex; gap: 14px; align-items: center; margin-bottom: 22px;
+  }
+  .eyebrow::before { content: ''; width: 34px; height: 1px; background: currentColor; }
+  h1 {
+    font-family: 'Instrument Serif', serif; font-weight: 400;
+    font-size: clamp(42px, 6.4vw, 92px); line-height: .98; letter-spacing: -0.015em;
+  }
+  h1 em { font-style: italic; }
+  header p {
+    margin-top: 18px; max-width: 560px; color: var(--muted);
+    font-size: 15px; line-height: 1.7;
+  }
+  .grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2.4vw, 30px);
+  }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(20,22,26,.06), 0 18px 40px -28px rgba(20,22,26,.35);
+    transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 28px 60px -30px rgba(20,22,26,.45); }
+  .preview {
+    position: relative; aspect-ratio: 16 / 9.4; overflow: hidden;
+  }
+  .preview > * { position: absolute; }
+  .meta { padding: 18px 22px 22px; display: flex; align-items: flex-start; gap: 16px; }
+  .num {
+    font-family: 'Instrument Serif', serif; font-size: 22px; color: #b3aea3; line-height: 1;
+    padding-top: 3px; min-width: 30px;
+  }
+  .meta h2 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 27px; letter-spacing: -.01em; }
+  .meta .tags { margin-top: 6px; font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+  .meta .go {
+    margin-left: auto; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid #e2ded5; border-radius: 999px; padding: 8px 14px; color: var(--ink);
+    white-space: nowrap; transition: background .3s, color .3s, border-color .3s;
+  }
+  .card:hover .go { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* 01 PEAR */
+  .pv-pear { background: linear-gradient(180deg, #0768b4, #025fa8 55%, #02579b); }
+  .pv-pear .t {
+    left: 7%; top: 24%; font-family: 'Instrument Serif', serif; color: #eaf3fa;
+    font-size: clamp(20px, 3vw, 40px); line-height: 1.02; letter-spacing: -.01em;
+  }
+  .pv-pear .s { left: 7%; top: 52%; color: #b9d6ec; font-size: clamp(7px, .8vw, 11px); line-height: 1.5; }
+  .pv-pear .b {
+    left: 7%; top: 68%; background: #0b0d10; color: #fff; font-size: clamp(6px, .62vw, 9px);
+    letter-spacing: .12em; padding: 6px 10px; border-radius: 999px;
+  }
+  .pv-pear img {
+    right: 2%; bottom: -12%; height: 118%; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25));
+  }
+  .pv-pear .curtain {
+    right: 0; top: 0; width: 16%; height: 100%;
+    background: repeating-linear-gradient(90deg, #6c7076 0 6px, #8d9197 6px 11px, #55585d 11px 17px);
+    box-shadow: -18px 0 24px rgba(0,0,0,.22);
+  }
+
+  /* 02 TOPOLOGY */
+  .pv-topo { background: #dfe0e2; }
+  .pv-topo .rings {
+    inset: -40%;
+    background: repeating-radial-gradient(ellipse at 50% 46%,
+      #fbfbfb 0 5px, #c9cacc 5px 7px, #f1f1f1 7px 12px, #a9abae 12px 13px, #e6e6e6 13px 19px);
+  }
+  .pv-topo .irid {
+    inset: -40%;
+    background: conic-gradient(from 0deg at 50% 46%, #ffb3c8, #ffe08a, #b8f3c7, #8fd0ff, #c5b3ff, #ffb3c8);
+    mix-blend-mode: overlay; opacity: .65; filter: blur(2px);
+  }
+  .pv-topo .hole {
+    left: 50%; top: 46%; width: 9%; aspect-ratio: 1.5; transform: translate(-50%,-50%) rotate(-12deg);
+    background: #0a0c10; border-radius: 50%; box-shadow: 0 0 0 4px rgba(255,255,255,.5);
+  }
+  .pv-topo .t {
+    left: 7%; top: 30%; color: #fff; font-family: 'Inter', sans-serif; font-weight: 300;
+    font-size: clamp(18px, 2.8vw, 38px); line-height: 1; letter-spacing: -.02em;
+    text-shadow: 0 2px 18px rgba(60,70,90,.35);
+  }
+  .pv-topo .nav { left: 7%; top: 8%; font-size: clamp(7px, .7vw, 10px); letter-spacing: .22em; color: #6f7277; }
+
+  /* 03 ANDREAS */
+  .pv-andreas { background: linear-gradient(180deg, #ffffff, #f3f7fb); }
+  .pv-andreas .t {
+    left: 0; right: 0; top: 30%; text-align: center;
+    font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(22px, 3.6vw, 50px);
+    line-height: .94; letter-spacing: -.015em; color: #10151c;
+  }
+  .pv-andreas .cloud {
+    background-image: conic-gradient(#7cc7f7 25%, #3aa7ef 0 50%, #b7e2fc 0 75%, #e2f4ff 0);
+    background-size: 22px 22px; opacity: .92;
+  }
+  .pv-andreas .c1 { left: -2%; top: -4%; width: 46%; height: 26%;
+    clip-path: polygon(0 0,100% 0,100% 38%,88% 38%,88% 72%,74% 72%,74% 44%,60% 44%,60% 86%,44% 86%,44% 52%,30% 52%,30% 78%,14% 78%,14% 46%,0 46%); }
+  .pv-andreas .c2 { right: -2%; bottom: -4%; width: 48%; height: 28%; transform: scaleX(-1) scaleY(-1);
+    clip-path: polygon(0 0,100% 0,100% 38%,88% 38%,88% 72%,74% 72%,74% 44%,60% 44%,60% 86%,44% 86%,44% 52%,30% 52%,30% 78%,14% 78%,14% 46%,0 46%); }
+
+  /* 04 SEBG */
+  .pv-sebg { background: linear-gradient(160deg, #3a66ff, #2f5bff 55%, #2449e0); }
+  .pv-sebg .t {
+    left: 7%; top: 38%; color: #fff; font-family: 'Fredoka', sans-serif; font-weight: 600;
+    font-size: clamp(20px, 3.2vw, 44px); line-height: .98; letter-spacing: -.02em;
+  }
+  .pv-sebg img {
+    right: 3%; bottom: -8%; height: 108%;
+    filter: grayscale(1) brightness(.34) contrast(2.4);
+    -webkit-mask-image: radial-gradient(circle, #000 1.5px, transparent 1.9px);
+    -webkit-mask-size: 5px 5px;
+    mask-image: radial-gradient(circle, #000 1.5px, transparent 1.9px);
+    mask-size: 5px 5px;
+  }
+  .pv-sebg .bubble {
+    right: 9%; top: 11%; background: #fff; color: #17204a; border-radius: 10px;
+    padding: 6px 9px; font-size: clamp(6px, .62vw, 9px); line-height: 1.35; max-width: 34%;
+  }
+  .pv-sebg .bubble::after {
+    content: ''; position: absolute; left: 12px; bottom: -5px; border: 5px solid transparent;
+    border-top-color: #fff; border-bottom: 0;
+  }
+  .pv-sebg .nav { left: 7%; top: 8%; color: #dce4ff; font-size: clamp(6px, .66vw, 9px); letter-spacing: .04em; }
+
+  footer {
+    max-width: 1240px; margin: clamp(34px, 5vw, 64px) auto 0; padding-top: 20px;
+    border-top: 1px solid #ddd8cd; display: flex; flex-wrap: wrap; gap: 10px 28px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  footer a { color: inherit; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .meta { padding: 15px 16px 18px; }
+    .meta .go { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">2027 Aesthetic Trends · Demo Replica</div>
+    <h1>2027 审美趋势<br><em>四个网页设计复刻</em></h1>
+    <p>复刻自「浩辰 Alex(AI 版)」《2027 审美趋势 | 高级感设计第二期》里拆解的 4 个网站：字体、材质、动效三件套。点开卡片进入可滚动的完整 demo。</p>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="./pear.html">
+      <div class="preview pv-pear">
+        <div class="t">Pear makes<br>you appear.</div>
+        <div class="s">Not an agency on the clock,<br>a partner in the upside.</div>
+        <div class="b">INVEST YOURSELF →</div>
+        <img src="./assets/pear_figure.png" alt="">
+        <div class="curtain"></div>
+      </div>
+      <div class="meta">
+        <div class="num">01</div>
+        <div>
+          <h2>PEAR</h2>
+          <div class="tags">衬线体 · 古典油画 · curtain reveal 拉帘揭幕</div>
+        </div>
+        <div class="go">打开 Demo</div>
+      </div>
+    </a>
+
+    <a class="card" href="./topology.html">
+      <div class="preview pv-topo">
+        <div class="rings"></div>
+        <div class="irid"></div>
+        <div class="hole"></div>
+        <div class="nav">topology</div>
+        <div class="t">Meet us<br>at the edge.</div>
+      </div>
+      <div class="meta">
+        <div class="num">02</div>
+        <div>
+          <h2>TOPOLOGY</h2>
+          <div class="tags">无衬线细体 · 镭射波纹 · scroll zoom 滚动缩放</div>
+        </div>
+        <div class="go">打开 Demo</div>
+      </div>
+    </a>
+
+    <a class="card" href="./andreas.html">
+      <div class="preview pv-andreas">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="t">Designer who<br>ships with vision</div>
+      </div>
+      <div class="meta">
+        <div class="num">03</div>
+        <div>
+          <h2>ANDREAS</h2>
+          <div class="tags">衬线斜体 · 天蓝像素云 · scroll morph 滚动变形</div>
+        </div>
+        <div class="go">打开 Demo</div>
+      </div>
+    </a>
+
+    <a class="card" href="./sebg.html">
+      <div class="preview pv-sebg">
+        <div class="nav">Sebastien Graf<br>Frontend developer</div>
+        <div class="t">I build<br>websites that<br>move.</div>
+        <div class="bubble">Hi, I'm Seb. Scroll down and I'll show you around.</div>
+        <img src="./assets/sebg_char.png" alt="">
+      </div>
+      <div class="meta">
+        <div class="num">04</div>
+        <div>
+          <h2>SEBG</h2>
+          <div class="tags">圆体 · 点阵小人 · scroll follow 滚动跟随</div>
+        </div>
+        <div class="go">打开 Demo</div>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <span>复刻参考：@浩辰 Alex(AI 版) · 2027 审美趋势 | 高级感设计第二期</span>
+    <span>原站参考：pear.no · topology.vc · andreas.vison · sebg.ch</span>
+  </footer>
+</body>
+</html>

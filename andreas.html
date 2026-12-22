@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andreas — Scroll Morph Demo</title>
+<link rel="stylesheet" href="./fonts/local-fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #f6f9fc; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif; color: #10151c;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .demo-chip {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 999; font-size: 11.5px; letter-spacing: .04em;
+    background: rgba(16,21,28,.68); color: #fff; padding: 7px 15px;
+    border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.16); transition: background .3s;
+  }
+  .demo-chip:hover { background: rgba(16,21,28,.92); }
+
+  .scroll-wrap { height: 260vh; position: relative; }
+  .stage {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background:
+      radial-gradient(60% 46% at 50% 30%, #ffffff 0%, rgba(255,255,255,0) 70%),
+      linear-gradient(180deg, #ffffff 0%, #f5f9fd 62%, #eaf3fb 100%);
+  }
+
+  .nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    padding: 24px 4vw; display: flex; align-items: center; gap: 34px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 13px; letter-spacing: -.01em; }
+  .brand i {
+    width: 20px; height: 20px; display: inline-block; border-radius: 5px;
+    background-image: conic-gradient(#5ab8f4 25%, #1e97e8 0 50%, #b6e1fc 0 75%, #dff2ff 0);
+    background-size: 10px 10px;
+  }
+  .nav .links { display: flex; gap: 24px; font-size: 12px; color: #3d4652; }
+  .nav .links a:hover { color: #10151c; }
+  .nav .cta {
+    margin-left: auto; background: #10151c; color: #fff; font-size: 11.5px;
+    padding: 10px 17px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center;
+    transition: transform .3s, background .3s;
+  }
+  .nav .cta:hover { transform: translateY(-2px); background: #232b36; }
+
+  .hero {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4vw; text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic;
+    font-size: clamp(52px, 9.6vw, 164px); line-height: .9; letter-spacing: -.022em;
+    color: #0f141b;
+  }
+  .hero h1 .line { display: block; white-space: nowrap; }
+  .hero p {
+    margin-top: clamp(18px, 2.6vh, 30px); max-width: 440px;
+    font-size: clamp(11px, .92vw, 14px); line-height: 1.7; color: #3c4653;
+  }
+  .hero .hint {
+    position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #7a8798;
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .hero .hint i {
+    width: 1px; height: 24px; background: linear-gradient(#7a8798, transparent);
+    animation: drip 2s ease-in-out infinite;
+  }
+  #px { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+  .work { background: #f6f9fc; border-top: 1px solid #e3e9ef; padding: 44px 4vw 30px; }
+  .work-head {
+    display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; color: #7c8795; padding-bottom: 18px;
+  }
+  .work-row {
+    display: grid; grid-template-columns: 1.6fr 1fr auto; align-items: baseline; gap: 20px;
+    padding: 20px 0; border-top: 1px solid #e6ecf2;
+  }
+  .work-row h3 {
+    font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(22px, 2.4vw, 34px);
+    letter-spacing: -.01em;
+  }
+  .work-row span { font-size: 12px; color: #6d7987; }
+  .work-row .yr { font-variant-numeric: tabular-nums; }
+  footer { padding: 22px 4vw 46px; background: #f6f9fc; font-size: 11px; color: #8b96a3; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @keyframes drip {
+    0%, 100% { transform: scaleY(.45); opacity: .4; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  @media (max-width: 720px) {
+    .nav .links { display: none; }
+    .hero h1 { font-size: clamp(42px, 12.5vw, 84px); }
+    .hero h1 .line { white-space: normal; }
+    .work-row { grid-template-columns: 1fr auto; }
+    .work-row .cat { display: none; }
+  }
+</style>
+</head>
+<body>
+  <a class="demo-chip" href="./index.html">← 返回 4 个 Demo</a>
+
+  <div class="scroll-wrap" id="wrap">
+    <div class="stage" id="stage">
+      <header class="nav">
+        <a class="brand" href="#"><i></i>andreas</a>
+        <nav class="links">
+          <a href="#">Work</a>
+          <a href="#">About</a>
+          <a href="#">Writing</a>
+          <a href="#">Play</a>
+        </nav>
+        <a class="cta" href="#">Book a call <span>↗</span></a>
+      </header>
+
+      <div class="hero" id="hero">
+        <h1 id="headline">
+          <span class="line">Designer who</span>
+          <span class="line">ships with vision</span>
+        </h1>
+        <p>I'm Andreas, making precise, joyful interfaces and the tools to build them, from first sketch to production so that your team ships and your business grows.</p>
+        <span class="hint">Scroll — clouds morph into the title <i></i></span>
+      </div>
+
+      <canvas id="px"></canvas>
+    </div>
+  </div>
+
+  <section class="work">
+    <div class="work-head"><span>Selected work</span><span>2024 — 2027</span></div>
+    <a class="work-row" href="#">
+      <h3>Lumen — a calm design system</h3><span class="cat">Product · Web</span><span class="yr">2026 ↗</span>
+    </a>
+    <a class="work-row" href="#">
+      <h3>Northwind — tools for small teams</h3><span class="cat">Interface · Motion</span><span class="yr">2025 ↗</span>
+    </a>
+    <a class="work-row" href="#">
+      <h3>Fieldnotes — writing, shipped weekly</h3><span class="cat">Editorial · Site</span><span class="yr">2024 ↗</span>
+    </a>
+  </section>
+  <footer>
+    <span>Demo replica · 衬线斜体 + 天蓝像素云 + scroll morph</span>
+    <span>Reference: andreas.vison</span>
+  </footer>
+
+<script>
+  const wrap = document.getElementById('wrap');
+  const stage = document.getElementById('stage');
+  const hero = document.getElementById('hero');
+  const headline = document.getElementById('headline');
+  const lines = [...headline.querySelectorAll('.line')];
+  const canvas = document.getElementById('px');
+  const ctx = canvas.getContext('2d');
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const PALETTE = ['#63bdf6', '#3ea9f1', '#86cdf8', '#1f97e8', '#b5e0fc', '#d8f0fe'];
+
+  let W = 0, H = 0, DPR = 1;
+  let blocks = [];
+  let progress = 0;
+  let ready = false;
+
+  function rnd(seed) {
+    // deterministic pseudo-random
+    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  /* Build cloud home cells around the edges of the hero */
+  function buildClouds() {
+    const cells = [];
+    const cell = Math.max(15, Math.round(W / 72));
+    // clusters: [x0, y0, x1, y1] as fractions of viewport
+    const clusters = [
+      [-0.03, -0.04, 0.44, 0.20],
+      [0.60, -0.02, 1.03, 0.22],
+      [-0.03, 0.70, 0.38, 1.04],
+      [0.56, 0.72, 1.03, 1.04],
+      [0.40, 0.86, 0.62, 1.04],
+    ];
+    clusters.forEach((c, ci) => {
+      const x0 = c[0] * W, y0 = c[1] * H, x1 = c[2] * W, y1 = c[3] * H;
+      // a few random puff centres inside this cluster
+      const puffs = [];
+      for (let i = 0; i < 5; i++) {
+        puffs.push({
+          x: lerp(x0, x1, 0.15 + rnd(ci * 17 + i * 3.1) * 0.7),
+          y: lerp(y0, y1, 0.2 + rnd(ci * 29 + i * 5.3) * 0.6),
+          r: lerp(0.22, 0.42, rnd(ci * 7 + i * 11.7)) * Math.min(x1 - x0, y1 - y0) * 1.4 + cell,
+        });
+      }
+      for (let gy = Math.floor(y0 / cell) * cell; gy < y1; gy += cell) {
+        for (let gx = Math.floor(x0 / cell) * cell; gx < x1; gx += cell) {
+          const cx = gx + cell / 2, cy = gy + cell / 2;
+          let v = 0;
+          for (const p of puffs) {
+            const dx = (cx - p.x) / p.r, dy = (cy - p.y) / p.r;
+            v += Math.exp(-(dx * dx + dy * dy) * 2.2);
+          }
+          if (v > 0.30) {
+            const color = PALETTE[Math.floor(rnd(gx * 0.13 + gy * 0.37 + ci) * PALETTE.length)];
+            cells.push({ x: gx, y: gy, s: cell * 0.92, color });
+          }
+        }
+      }
+    });
+    return cells;
+  }
+
+  /* Sample the headline glyphs into a grid of target points */
+  function buildTargets() {
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const o = off.getContext('2d');
+    const cs = getComputedStyle(headline);
+    const fontStyle = cs.fontStyle, fontWeight = cs.fontWeight, fontSize = cs.fontSize, fontFamily = cs.fontFamily;
+    o.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+    o.fillStyle = '#000';
+    o.textBaseline = 'middle';
+    o.textAlign = 'center';
+
+    const stageRect = stage.getBoundingClientRect();
+    lines.forEach((line) => {
+      const r = line.getBoundingClientRect();
+      const cx = r.left - stageRect.left + r.width / 2;
+      const cy = r.top - stageRect.top + r.height / 2;
+      o.fillText(line.textContent, cx, cy);
+    });
+
+    const img = o.getImageData(0, 0, W, H).data;
+    const step = Math.max(5, Math.round(W / 200));
+    const pts = [];
+    for (let y = 0; y < H; y += step) {
+      for (let x = 0; x < W; x += step) {
+        const a = img[(y * W + x) * 4 + 3];
+        if (a > 120) {
+          pts.push({ x: x + step / 2, y: y + step / 2, s: step * 0.92 });
+        }
+      }
+    }
+    return pts;
+  }
+
+  function build() {
+    const rect = stage.getBoundingClientRect();
+    W = Math.round(rect.width); H = Math.round(rect.height);
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const clouds = buildClouds();
+    const targets = buildTargets();
+    blocks = [];
+    if (!targets.length || !clouds.length) { ready = false; return; }
+
+    targets.forEach((t, i) => {
+      // spread targets across the cloud cells so every glyph point gets a pixel
+      const c = clouds[Math.floor(i * clouds.length / targets.length + rnd(i * 3.7) * 2) % clouds.length];
+      const jx = (rnd(i * 7.1) - 0.5) * 14, jy = (rnd(i * 11.3) - 0.5) * 14;
+      blocks.push({
+        hx: c.x + jx, hy: c.y + jy,
+        tx: t.x, ty: t.y,
+        hs: c.s, ts: t.s,
+        color: PALETTE[Math.floor(rnd(i * 1.91 + t.x * 0.07) * PALETTE.length)],
+        delay: 0.08 + rnd(i * 5.17) * 0.42,
+        arc: (rnd(i * 13.7) - 0.5) * 160,
+        phase: rnd(i * 2.9) * 6.28,
+      });
+    });
+    ready = true;
+  }
+
+  function draw(now) {
+    if (!ready) return;
+    ctx.clearRect(0, 0, W, H);
+    const p = progress;
+    const t = now / 1000;
+
+    for (const b of blocks) {
+      const e = smooth(b.delay, b.delay + 0.42, p);
+      const x = lerp(b.hx, b.tx, e);
+      const y = lerp(b.hy, b.ty, e) + Math.sin(e * Math.PI) * b.arc * 0.5 + (1 - e) * Math.sin(t * 0.9 + b.phase) * 3;
+      const s = lerp(b.hs, b.ts, e);
+      ctx.fillStyle = b.color;
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+  }
+
+  function onScroll() {
+    const max = wrap.offsetHeight - innerHeight;
+    progress = clamp(scrollY / max);
+    // DOM headline dissolves as the pixel clouds land on the glyphs
+    headline.style.opacity = 1 - smooth(0.28, 0.68, progress);
+    hero.querySelector('p').style.opacity = 1 - smooth(0.55, 0.95, progress) * 0.35;
+    hero.querySelector('.hint').style.opacity = 1 - smooth(0.05, 0.25, progress);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  addEventListener('resize', () => { build(); });
+  addEventListener('load', () => { build(); });
+
+  function loop(now) { draw(now); requestAnimationFrame(loop); }
+  document.fonts.ready.then(() => { build(); });
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>

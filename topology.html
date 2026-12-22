@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topology — Scroll Zoom Demo</title>
+<link rel="stylesheet" href="./fonts/local-fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #d9dadd; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif; color: #fff;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .demo-chip {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 999; font-size: 11.5px; letter-spacing: .04em;
+    background: rgba(16,18,22,.66); color: #fff; padding: 7px 15px;
+    border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.16); transition: background .3s;
+  }
+  .demo-chip:hover { background: rgba(16,18,22,.9); }
+
+  .scroll-wrap { height: 340vh; position: relative; }
+  .stage {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background: #e2e3e5;
+  }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .scrim {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(30,34,42,.34) 0%, rgba(30,34,42,.14) 38%, transparent 62%);
+    mix-blend-mode: multiply;
+  }
+
+  .nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    padding: 26px 5vw; display: flex; justify-content: space-between; align-items: center;
+    color: #1b1e24;
+  }
+  .brand { font-size: 20px; font-weight: 600; letter-spacing: -.03em; display: flex; align-items: center; gap: 7px; }
+  .brand::before {
+    content: ''; width: 12px; height: 12px; border-radius: 50%;
+    border: 1.5px solid currentColor; display: inline-block;
+  }
+  .links { display: flex; gap: 28px; font-size: 12px; letter-spacing: .02em; opacity: .72; }
+  .links a:hover { opacity: 1; }
+
+  .hero-copy {
+    position: absolute; left: 5vw; top: 47%; transform: translateY(-50%);
+    z-index: 4; will-change: transform, opacity;
+  }
+  .hero-copy h1 {
+    font-weight: 300; font-size: clamp(54px, 8.2vw, 138px); line-height: .94;
+    letter-spacing: -.035em; color: #fff;
+    text-shadow: 0 2px 34px rgba(40,48,66,.45);
+  }
+  .hero-foot {
+    position: absolute; left: 5vw; right: 5vw; bottom: 26px; z-index: 4;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 11px; letter-spacing: .02em; line-height: 1.6; color: #fff;
+    text-shadow: 0 1px 14px rgba(30,36,48,.55);
+  }
+  .hero-foot .sub { max-width: 210px; }
+  .dive-hint { display: inline-flex; align-items: center; gap: 10px; letter-spacing: .16em; text-transform: uppercase; font-size: 10px; }
+  .dive-hint i {
+    width: 30px; height: 1px; background: currentColor; display: inline-block;
+    animation: slide 2s ease-in-out infinite;
+  }
+
+  .jump {
+    position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    opacity: 0; pointer-events: none; will-change: opacity, transform;
+  }
+  .jump h2 {
+    font-weight: 300; font-size: clamp(50px, 7.4vw, 124px); letter-spacing: -.035em;
+    color: #fff; text-shadow: 0 2px 40px rgba(40,48,66,.45);
+  }
+  .jump p {
+    margin-top: 18px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255,255,255,.86); text-shadow: 0 1px 16px rgba(30,36,48,.6);
+  }
+
+  @keyframes slide {
+    0%, 100% { transform: translateX(0); opacity: .5; }
+    50% { transform: translateX(8px); opacity: 1; }
+  }
+  @media (max-width: 720px) {
+    .links a:not(:first-child) { display: none; }
+    .hero-copy h1 { font-size: clamp(46px, 13vw, 90px); }
+    .hero-foot { bottom: 56px; }
+    .hero-foot .sub { max-width: 160px; }
+  }
+</style>
+</head>
+<body>
+  <a class="demo-chip" href="./index.html">← 返回 4 个 Demo</a>
+
+  <div class="scroll-wrap" id="wrap">
+    <div class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <div class="scrim"></div>
+
+      <header class="nav">
+        <a class="brand" href="#">topology</a>
+        <nav class="links">
+          <a href="#">Approach</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Team</a>
+          <a href="#">Journal</a>
+        </nav>
+      </header>
+
+      <div class="hero-copy" id="heroCopy">
+        <h1>Meet us<br>at the edge.</h1>
+      </div>
+
+      <div class="hero-foot" id="heroFoot">
+        <span class="sub">We're an early stage emerging tech venture firm.</span>
+        <span class="dive-hint">Scroll to dive <i></i></span>
+      </div>
+
+      <div class="jump" id="jump">
+        <h2>You jump.</h2>
+        <p>We'll meet you on the other side.</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /* ---------- scroll choreography ---------- */
+  const wrap = document.getElementById('wrap');
+  const heroCopy = document.getElementById('heroCopy');
+  const heroFoot = document.getElementById('heroFoot');
+  const jump = document.getElementById('jump');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  let progress = 0;
+  let zoom = 1;
+  function onScroll() {
+    const max = wrap.offsetHeight - innerHeight;
+    progress = clamp(scrollY / max);
+
+    zoom = Math.exp(progress * 2.35);
+
+    const fade = 1 - smooth(0.03, 0.34, progress);
+    heroCopy.style.opacity = fade;
+    heroCopy.style.transform = `translateY(calc(-50% - ${progress * 90}px)) scale(${1 + progress * 0.18})`;
+    heroFoot.style.opacity = 1 - smooth(0.02, 0.22, progress);
+
+    const j = smooth(0.56, 0.80, progress);
+    jump.style.opacity = j;
+    jump.style.transform = `scale(${1.06 - j * 0.06})`;
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- WebGL rainbow vortex ---------- */
+  const canvas = document.getElementById('gl');
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+  if (!gl) {
+    document.getElementById('stage').style.background =
+      'repeating-radial-gradient(ellipse at 55% 46%, #fff 0 8px, #c3c4c7 8px 11px, #efefef 11px 18px, #9fa1a5 18px 20px)';
+  } else {
+    const vert = `
+      attribute vec2 aPos;
+      void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+    `;
+    const frag = `
+      precision highp float;
+      uniform vec2 u_res;
+      uniform float u_zoom;
+      uniform float u_time;
+
+      vec3 palette(float t) {
+        return 0.5 + 0.5 * cos(6.2831853 * (vec3(0.0, 0.33, 0.67) + t));
+      }
+
+      void main() {
+        vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+        p -= vec2(0.13, 0.03);
+
+        // zoom into the vortex: sample closer to the centre as zoom grows
+        vec2 q = p / u_zoom;
+
+        // tilted, stretched coordinates give the elliptical swirl
+        vec2 e = vec2(q.x * 0.84, q.y * 1.20);
+        float cs = cos(-0.50), sn = sin(-0.50);
+        vec2 r2v = vec2(e.x * cs - e.y * sn, e.x * sn + e.y * cs);
+
+        float r = length(r2v);
+        float th = atan(r2v.y, r2v.x);
+        float lr = log(r * 2.0 + 0.045);
+
+        // self-similar wavy rings: zooming slides them while density stays crisp
+        float ph = lr * 70.0
+                 + 2.4 * sin(th * 2.0 + lr * 3.5)
+                 + 1.3 * sin(th * 3.0 - lr * 6.0)
+                 + 0.7 * sin(th * 5.0 + lr * 2.5)
+                 + u_time * 0.30;
+        float ring = 0.5 + 0.5 * sin(ph);
+
+        // silver / white metallic stripes with thin dark grooves
+        float silver = mix(0.52, 1.0, smoothstep(0.30, 0.86, ring));
+        silver *= 0.80 + 0.20 * smoothstep(0.05, 0.55, ring);
+
+        // iridescent rainbow sheen riding across the ring crests
+        float hue = th / 6.2831853 + lr * 0.55 + 0.06 * sin(ph * 0.35);
+        vec3 rainbow = palette(hue);
+        float band = 0.5 + 0.5 * sin(th * 2.0 + lr * 2.2 + 0.6);
+        float k = smoothstep(0.20, 0.88, band) * (0.25 + 0.55 * ring);
+        k *= smoothstep(-1.8, -0.3, lr);
+        vec3 col = mix(vec3(silver), rainbow, clamp(k * 0.95, 0.0, 1.0));
+
+        // bright outer falloff
+        col = mix(col, vec3(0.99), smoothstep(0.60, 1.15, lr) * 0.40);
+
+        // dark elliptical eye of the vortex (fades as you dive in)
+        float hd = length(vec2(r2v.x, r2v.y * 1.58));
+        float hole = 1.0 - smoothstep(0.095, 0.105, hd);
+        float holeFade = 1.0 - smoothstep(3.3, 5.4, u_zoom);
+        col = mix(col, vec3(0.014, 0.017, 0.025), hole * holeFade);
+
+        // subtle grain
+        float g = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+        col += (g - 0.5) * 0.012;
+
+        gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    `;
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vert));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uZoom = gl.getUniformLocation(prog, 'u_zoom');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(innerWidth * dpr);
+      canvas.height = Math.round(innerHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    let visible = true;
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+
+    const t0 = performance.now();
+    function frame(now) {
+      if (visible) {
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uZoom, zoom);
+        gl.uniform1f(uTime, (now - t0) / 1000);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+</script>
+</body>
+</html>

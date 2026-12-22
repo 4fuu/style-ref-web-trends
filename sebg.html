@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebg — Scroll Follow Demo</title>
+<link rel="stylesheet" href="./fonts/local-fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #2f5bff; }
+  body {
+    font-family: 'Fredoka', 'Inter', system-ui, sans-serif; color: #fff;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .demo-chip {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 999; font-size: 11.5px; letter-spacing: .04em; font-family: 'Inter', sans-serif;
+    background: rgba(16,20,40,.66); color: #fff; padding: 7px 15px;
+    border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.16); transition: background .3s;
+  }
+  .demo-chip:hover { background: rgba(16,20,40,.9); }
+
+  .scroll-wrap { height: 340vh; position: relative; }
+  .stage {
+    --bg: #2f5bff;
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    background: var(--bg); transition: color .35s;
+  }
+
+  .nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 6;
+    padding: 24px 4vw; display: flex; justify-content: space-between; align-items: flex-start;
+    color: #fff; transition: color .35s;
+  }
+  .who { font-size: 15px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+  .who small { display: block; font-size: 12px; font-weight: 400; opacity: .72; margin-top: 2px; }
+  .touch {
+    background: #fff; color: #1b2653; font-family: 'Inter', sans-serif; font-weight: 500;
+    font-size: 11.5px; padding: 10px 17px; border-radius: 999px;
+    display: inline-flex; gap: 8px; align-items: center; transition: background .35s, color .35s, transform .3s;
+  }
+  .touch:hover { transform: translateY(-2px); }
+  .stage.on-light .nav { color: #10162e; }
+  .stage.on-light .touch { background: #10162e; color: #fff; }
+
+  .headline {
+    position: absolute; left: 5vw; top: 44%; transform: translateY(-50%);
+    z-index: 4; will-change: transform, opacity;
+  }
+  .headline h1 {
+    font-family: 'Fredoka', sans-serif; font-weight: 600;
+    font-size: clamp(52px, 8.4vw, 138px); line-height: .95; letter-spacing: -.025em;
+    color: #fff;
+  }
+  .scroll-tip {
+    position: absolute; right: 4vw; bottom: 26px; z-index: 4;
+    font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255,255,255,.85); display: inline-flex; align-items: center; gap: 9px;
+  }
+  .scroll-tip i {
+    width: 1px; height: 24px; background: linear-gradient(rgba(255,255,255,.9), transparent);
+    animation: drip 2s ease-in-out infinite;
+  }
+
+  /* character + speech bubble */
+  .char-holder { position: absolute; left: 0; top: 0; z-index: 5; will-change: transform, width; }
+  .char-holder canvas {
+    display: block; width: 100%; height: auto;
+    animation: bob 3.6s ease-in-out infinite;
+    filter: drop-shadow(0 18px 22px rgba(10, 20, 70, .22));
+  }
+  .bubble {
+    position: absolute; right: 54%; top: 2%; width: max-content; max-width: 230px;
+    background: #fff; color: #17204a; font-family: 'Inter', sans-serif; font-size: 12.5px;
+    line-height: 1.5; padding: 12px 15px; border-radius: 14px;
+    box-shadow: 0 16px 34px -14px rgba(10, 20, 70, .35);
+    transition: right .5s cubic-bezier(.2,.7,.2,1), left .5s cubic-bezier(.2,.7,.2,1), opacity .3s;
+  }
+  .bubble::after {
+    content: ''; position: absolute; right: 16px; bottom: -6px;
+    border: 7px solid transparent; border-top-color: #fff; border-bottom: 0;
+  }
+  .char-holder.presenting .bubble { right: auto; left: 58%; top: 0%; max-width: 210px; }
+  .char-holder.presenting .bubble::after { right: auto; left: -9px; bottom: 14px; border: 7px solid transparent; border-right-color: #fff; border-left: 0; }
+  .bubble.flip { animation: bubbleIn .35s ease both; }
+
+  /* project cards */
+  .cards {
+    position: absolute; left: 37vw; top: 50%; transform: translateY(-50%);
+    width: min(54vw, 580px); height: min(66vh, 470px); z-index: 3;
+  }
+  .card {
+    position: absolute; inset: 0; border-radius: 22px; overflow: hidden;
+    background: #fff; color: #10162e; opacity: 0; will-change: transform, opacity;
+    box-shadow: 0 34px 70px -34px rgba(10, 20, 60, .5), 0 2px 0 rgba(10,20,60,.04);
+    display: flex; flex-direction: column;
+  }
+  .card-bar {
+    display: flex; align-items: center; gap: 6px; padding: 13px 18px;
+    font-family: 'Inter', sans-serif; font-size: 10.5px; color: #7d879b;
+    border-bottom: 1px solid #edf0f5;
+  }
+  .card-bar b { width: 8px; height: 8px; border-radius: 50%; background: #dfe4ec; display: inline-block; }
+  .card-bar span { margin-left: 8px; letter-spacing: .02em; }
+  .card-body { flex: 1; padding: 20px 22px 22px; display: flex; gap: 22px; align-items: stretch; min-height: 0; }
+  .card-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
+  .card-info .kicker { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #8d97a9; }
+  .card-info h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.05; letter-spacing: -.015em; }
+  .card-info p { font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.65; color: #5d687c; }
+  .card-info .tag {
+    align-self: flex-start; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .06em;
+    background: #eef3ff; color: #2f5bff; padding: 6px 10px; border-radius: 999px; margin-top: 4px;
+  }
+
+  /* mock 1: phone booking flow */
+  .mock-phone {
+    flex: 0 0 38%; max-width: 190px; background: #10162e; border-radius: 20px; padding: 6px;
+    box-shadow: 0 18px 30px -16px rgba(16, 22, 46, .5); align-self: center;
+  }
+  .mock-phone .screen { background: #fff; border-radius: 15px; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+  .mock-phone .top { background: linear-gradient(160deg, #4d74ff, #2f5bff); color: #fff; padding: 14px 12px 16px; }
+  .mock-phone .top small { font-family: 'Inter', sans-serif; font-size: 8px; opacity: .8; letter-spacing: .1em; text-transform: uppercase; }
+  .mock-phone .top strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 16px; margin-top: 3px; }
+  .mock-phone .rows { padding: 10px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .mock-phone .row { height: 9px; border-radius: 5px; background: #e9eef7; }
+  .mock-phone .row.w60 { width: 60%; }
+  .mock-phone .row.w80 { width: 80%; }
+  .mock-phone .slot { display: flex; gap: 5px; margin-top: 2px; }
+  .mock-phone .slot i { flex: 1; height: 20px; border-radius: 6px; background: #eef3ff; border: 1px solid #d6e0fa; }
+  .mock-phone .slot i.on { background: #2f5bff; border-color: #2f5bff; }
+  .mock-phone .btn { margin-top: auto; height: 26px; border-radius: 8px; background: #10162e; display: flex; align-items: center; justify-content: center; }
+  .mock-phone .btn::after { content: ''; width: 42%; height: 5px; border-radius: 3px; background: #fff; opacity: .85; }
+
+  /* mock 2: design system */
+  .mock-system { flex: 0 0 40%; align-self: center; display: flex; flex-direction: column; gap: 10px; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .swatches i { aspect-ratio: 1; border-radius: 9px; }
+  .swatches i:nth-child(1) { background: #10162e; }
+  .swatches i:nth-child(2) { background: #2f5bff; }
+  .swatches i:nth-child(3) { background: #7ea0ff; }
+  .swatches i:nth-child(4) { background: #dbe5ff; }
+  .type-spec {
+    background: #f4f7fc; border-radius: 14px; padding: 12px 14px; display: flex; align-items: baseline; justify-content: space-between;
+  }
+  .type-spec strong { font-family: 'Fredoka', sans-serif; font-size: 46px; line-height: 1; letter-spacing: -.03em; color: #10162e; }
+  .type-spec span { font-family: 'Inter', sans-serif; font-size: 9px; color: #7d879b; }
+  .bars { display: flex; flex-direction: column; gap: 6px; }
+  .bars i { height: 8px; border-radius: 5px; background: #e7ecf6; }
+  .bars i:nth-child(1) { width: 88%; }
+  .bars i:nth-child(2) { width: 66%; }
+  .bars i:nth-child(3) { width: 44%; }
+
+  /* mock 3: dark watch editorial */
+  .card.dark { background: #0b1226; color: #f2f5ff; }
+  .card.dark .card-bar { border-bottom-color: rgba(255,255,255,.08); color: #8b96b5; }
+  .card.dark .card-bar b { background: rgba(255,255,255,.16); }
+  .card.dark .card-info p { color: #a6b0cc; }
+  .card.dark .card-info .kicker { color: #7f8cb0; }
+  .card.dark .card-info .tag { background: rgba(255,255,255,.1); color: #dfe6ff; }
+  .mock-watch { flex: 0 0 40%; display: flex; align-items: center; justify-content: center; position: relative; }
+  .watch-face {
+    width: 72%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #3a4a7d 0%, #0d1530 58%, #060b1c 100%);
+    border: 2px solid #c7a15b; box-shadow: inset 0 0 0 7px #101a38, 0 20px 36px -18px rgba(0,0,0,.7);
+    position: relative;
+  }
+  .watch-face::before, .watch-face::after {
+    content: ''; position: absolute; left: 50%; top: 50%; background: #e9d9b6; transform-origin: bottom center;
+  }
+  .watch-face::before { width: 2px; height: 28%; transform: translate(-50%, -100%) rotate(38deg); border-radius: 2px; }
+  .watch-face::after { width: 2px; height: 20%; transform: translate(-50%, -100%) rotate(-72deg); border-radius: 2px; opacity: .7; }
+  .watch-strap { position: absolute; width: 26%; height: 122%; background: linear-gradient(90deg, #1a2549, #2b3966, #1a2549); border-radius: 10px; z-index: -1; }
+
+  .dots-bg { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .35;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.2px); background-size: 16px 16px;
+    transition: opacity .4s; }
+  .stage.on-light .dots-bg { opacity: .5; background-image: radial-gradient(rgba(47,91,255,.32) 1px, transparent 1.2px); }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-9px) rotate(1.2deg); }
+  }
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(6px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes drip {
+    0%, 100% { transform: scaleY(.45); opacity: .4; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  @media (max-width: 860px) {
+    .headline { top: 34%; }
+    .cards { left: 5vw; width: 90vw; height: 46vh; top: 56%; }
+    .bubble { display: none; }
+    .scroll-tip { bottom: 58px; }
+  }
+</style>
+</head>
+<body>
+  <a class="demo-chip" href="./index.html">← 返回 4 个 Demo</a>
+
+  <div class="scroll-wrap" id="wrap">
+    <div class="stage" id="stage">
+      <div class="dots-bg"></div>
+
+      <header class="nav">
+        <div class="who">Sebastien Graf<small>Frontend developer</small></div>
+        <a class="touch" href="#">Get in touch <span>↓</span></a>
+      </header>
+
+      <div class="headline" id="headline">
+        <h1>I build<br>websites that<br>move.</h1>
+      </div>
+
+      <div class="char-holder" id="charHolder">
+        <canvas id="char" width="760" height="886"></canvas>
+        <div class="bubble" id="bubble">Hi, I'm Seb. Scroll down and I'll show you around.</div>
+      </div>
+
+      <div class="cards" id="cards">
+        <article class="card" data-i="0">
+          <div class="card-bar"><b></b><b></b><b></b><span>studionord.no / booking</span></div>
+          <div class="card-body">
+            <div class="mock-phone">
+              <div class="screen">
+                <div class="top"><small>Studio Nord</small><strong>Book a session</strong></div>
+                <div class="rows">
+                  <div class="row w80"></div>
+                  <div class="row w60"></div>
+                  <div class="slot"><i class="on"></i><i></i><i></i></div>
+                  <div class="row w60"></div>
+                  <div class="btn"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <span class="kicker">Project 01</span>
+              <h3>Studio Nord —<br>booking flow</h3>
+              <p>A three-step booking screen that feels like a conversation, not a form.</p>
+              <span class="tag">React · Motion</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-i="1">
+          <div class="card-bar"><b></b><b></b><b></b><span>lumen.design / system</span></div>
+          <div class="card-body">
+            <div class="mock-system">
+              <div class="swatches"><i></i><i></i><i></i><i></i></div>
+              <div class="type-spec"><strong>Aa</strong><span>Fredoka 600 · 46/44</span></div>
+              <div class="bars"><i></i><i></i><i></i></div>
+            </div>
+            <div class="card-info">
+              <span class="kicker">Project 02</span>
+              <h3>Lumen —<br>design system</h3>
+              <p>A tiny set of tokens and components that keeps every page in the same voice.</p>
+              <span class="tag">Tokens · Docs</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card dark" data-i="2">
+          <div class="card-bar"><b></b><b></b><b></b><span>jaeger-lecoultre / editorial</span></div>
+          <div class="card-body">
+            <div class="mock-watch">
+              <div class="watch-strap"></div>
+              <div class="watch-face"></div>
+            </div>
+            <div class="card-info">
+              <span class="kicker">Project 03</span>
+              <h3>Jaeger-LeCoultre —<br>watch editorial</h3>
+              <p>A slow, cinematic scroll for a watch that deserves to be looked at closely.</p>
+              <span class="tag">Editorial · WebGL</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="scroll-tip" id="scrollTip">Scroll — I'll show you around <i></i></div>
+    </div>
+  </div>
+
+<script>
+  const wrap = document.getElementById('wrap');
+  const stage = document.getElementById('stage');
+  const headline = document.getElementById('headline');
+  const charHolder = document.getElementById('charHolder');
+  const bubble = document.getElementById('bubble');
+  const scrollTip = document.getElementById('scrollTip');
+  const cardEls = [...document.querySelectorAll('.card')];
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  let W = innerWidth, H = innerHeight;
+  let progress = 0;
+
+  /* ---------- halftone character ---------- */
+  const charCanvas = document.getElementById('char');
+  const img = new Image();
+  img.src = './assets/sebg_char.png';
+  img.onload = () => {
+    const CW = 760, CH = Math.round(CW * img.height / img.width);
+    charCanvas.width = CW; charCanvas.height = CH;
+    const off = document.createElement('canvas'); off.width = CW; off.height = CH;
+    const o = off.getContext('2d');
+    o.drawImage(img, 0, 0, CW, CH);
+    const data = o.getImageData(0, 0, CW, CH).data;
+    const c = charCanvas.getContext('2d');
+    c.clearRect(0, 0, CW, CH);
+    const step = 7;
+    c.fillStyle = '#18235c';
+    for (let y = 0; y < CH; y += step) {
+      for (let x = 0; x < CW; x += step) {
+        const i = (y * CW + x) * 4;
+        const a = data[i + 3] / 255;
+        if (a < 0.35) continue;
+        const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+        const rad = (0.26 + 0.62 * (1 - lum)) * step * 0.68;
+        c.beginPath();
+        c.arc(x + step / 2, y + step / 2, rad, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+  };
+
+  const bubbles = [
+    "Hi, I'm Seb. Scroll down and I'll show you around.",
+    "Here's a booking flow I built for a local studio.",
+    "This one ships with a tiny design system inside.",
+    "And that's the tour — let's build yours.",
+  ];
+  let bubbleIdx = -1;
+  function setBubble(i) {
+    if (i === bubbleIdx) return;
+    bubbleIdx = i;
+    bubble.textContent = bubbles[i];
+    bubble.classList.remove('flip');
+    void bubble.offsetWidth;
+    bubble.classList.add('flip');
+  }
+
+  function layoutCharacter(p) {
+    const m = smooth(0.06, 0.36, p);
+    const w = Math.min(lerp(W * 0.40, W * 0.28, m), 470);
+    const h = w * (867 / 744);
+    const x = lerp(W - w - W * 0.035, W * 0.04, m);
+    const lift = Math.sin(m * Math.PI) * 26;
+    const y = H - h + lerp(H * 0.07, H * 0.035, m) - lift;
+    charHolder.style.width = w + 'px';
+    charHolder.style.transform = `translate(${x}px, ${y}px)`;
+    charHolder.classList.toggle('presenting', m > 0.55);
+  }
+
+  function onScroll() {
+    const max = wrap.offsetHeight - innerHeight;
+    progress = clamp(scrollY / max);
+    const p = progress;
+
+    // background: blue → light
+    const s = smooth(0.06, 0.30, p);
+    const r = Math.round(lerp(47, 239, s));
+    const g = Math.round(lerp(91, 242, s));
+    const b = Math.round(lerp(255, 247, s));
+    stage.style.setProperty('--bg', `rgb(${r}, ${g}, ${b})`);
+    stage.classList.toggle('on-light', s > 0.5);
+
+    // headline leaves as the presenter takes over
+    const h = smooth(0.02, 0.22, p);
+    headline.style.opacity = 1 - h;
+    headline.style.transform = `translateY(calc(-50% - ${h * 70}px))`;
+    scrollTip.style.opacity = 1 - smooth(0.02, 0.16, p);
+
+    layoutCharacter(p);
+
+    // cards slide in one by one
+    cardEls.forEach((card, i) => {
+      const start = 0.32 + i * 0.17;
+      const local = smooth(start, start + 0.15, p);
+      card.style.opacity = local;
+      card.style.transform = `translateX(${(1 - local) * 72}vw) rotate(${(1 - local) * 7}deg)`;
+      card.style.zIndex = i + 1;
+    });
+
+    setBubble(p < 0.34 ? 0 : p < 0.62 ? 1 : p < 0.88 ? 2 : 3);
+  }
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { W = innerWidth; H = innerHeight; onScroll(); });
+  onScroll();
+</script>
+</body>
+</html>
